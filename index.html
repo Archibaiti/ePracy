@@ -4633,7 +4633,7 @@ html[data-motion="off"] *::after {
               </div>
               <div class="quick-rate-field">
                 <label for="quickRateValueInput" id="lblQuickRateValue">Nowa stawka (zł/h)</label>
-                <input type="number" inputmode="decimal" step="0.01" min="0" id="quickRateValueInput" class="setting-input mono" placeholder="np. 35.50" onkeydown="if(event.key==='Enter') applyQuickOverviewRate()" />
+                <input type="number" inputmode="decimal" step="0.01" min="0" id="quickRateValueInput" name="quick_rate_val" class="setting-input mono" placeholder="np. 35.50" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" onkeydown="if(event.key==='Enter') applyQuickOverviewRate()" />
               </div>
               <button type="button" class="btn btn-amber quick-rate-submit" id="btnApplyQuickRate" onclick="applyQuickOverviewRate()">Zastosuj stawkę</button>
             </div>
@@ -4760,6 +4760,7 @@ html[data-motion="off"] *::after {
               </div>
             </div>
 
+            <form id="daysTableForm" autocomplete="off" onsubmit="return false;" novalidate>
             <div class="table-wrapper" id="daysTableWrapper">
               <table class="data-table days-table" id="daysTableEl">
                 <thead>
@@ -4792,6 +4793,7 @@ html[data-motion="off"] *::after {
                 <tbody id="daysTableRightBody"></tbody>
               </table>
             </div>
+            </form>
           </div>
 
           <!-- Right Side Sticky Summary & Shift Presets Card (Laptop Optimized) -->
@@ -4980,11 +4982,11 @@ html[data-motion="off"] *::after {
           <div class="settings-grid-2">
             <div class="setting-field">
               <label for="inpGoalHours" id="lblGoalHours">Цель по часам в месяц (ч)</label>
-              <input type="number" inputmode="decimal" min="0" step="1" id="inpGoalHours" class="setting-input mono" placeholder="160" onchange="updateSetting('monthlyGoalHours', Number(this.value || 0))" />
+              <input type="number" inputmode="decimal" min="0" step="1" id="inpGoalHours" name="monthly_goal_hrs" class="setting-input mono" placeholder="160" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" onchange="updateSetting('monthlyGoalHours', Number(this.value || 0))" />
             </div>
             <div class="setting-field">
               <label for="inpGoalEarnings" id="lblGoalEarnings">Цель по заработку в месяц (zł)</label>
-              <input type="number" inputmode="decimal" min="0" step="50" id="inpGoalEarnings" class="setting-input mono" placeholder="5500" onchange="updateSetting('monthlyGoalEarnings', Number(this.value || 0))" />
+              <input type="number" inputmode="decimal" min="0" step="50" id="inpGoalEarnings" name="monthly_goal_earn" class="setting-input mono" placeholder="5500" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" onchange="updateSetting('monthlyGoalEarnings', Number(this.value || 0))" />
             </div>
           </div>
         </div>
@@ -5220,12 +5222,12 @@ html[data-motion="off"] *::after {
             <button type="button" class="btn btn-sm" id="btnAuthLogout" onclick="logoutCurrentWorker()" style="background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; font-weight: 700;">Wyloguj się</button>
           </div>
         </div>
-        <div id="authChangeOwnPassBox" class="hidden" style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12);">
-          <input type="password" id="ownOldPassInp" class="setting-input mono" placeholder="Obecne hasło" />
-          <input type="password" id="ownNewPassInp" class="setting-input mono" placeholder="Nowe hasło (min. 4 znaki)" />
+        <form id="authChangeOwnPassBox" class="hidden" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12);">
+          <input type="password" id="ownOldPassInp" class="setting-input mono" placeholder="Obecne hasło" autocomplete="current-password" />
+          <input type="password" id="ownNewPassInp" class="setting-input mono" placeholder="Nowe hasło (min. 4 znaki)" autocomplete="new-password" />
           <div id="ownChangePassErr" class="hidden" style="color: #f87171; font-size: 12px; font-weight: 600;"></div>
           <button type="button" class="btn btn-sm btn-accent" id="btnSaveOwnNewPass" onclick="submitOwnPasswordChange()">Zapisz nowe hasło</button>
-        </div>
+        </form>
       </div>
 
       <!-- LOGGED-IN ACCOUNT ACTIONS (shown instead of Login form when already signed in) -->
@@ -5241,61 +5243,61 @@ html[data-motion="off"] *::after {
       </div>
 
       <!-- PANEL 1: LOGIN -->
-      <div id="authPanelLogin" style="display: flex; flex-direction: column; gap: 13px;">
+      <form id="authPanelLogin" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 13px;">
         <div class="setting-field">
           <label for="authLoginInput" id="lblAuthLogin" style="font-weight: 700;">Login</label>
-          <input type="text" id="authLoginInput" class="setting-input mono" placeholder="np. jankowalski" onkeydown="if(event.key==='Enter') document.getElementById('authPassInput').focus()" />
+          <input type="text" id="authLoginInput" class="setting-input mono" placeholder="np. jankowalski" autocomplete="username" onkeydown="if(event.key==='Enter') document.getElementById('authPassInput').focus()" />
         </div>
         <div class="setting-field">
           <label for="authPassInput" id="lblAuthPass" style="font-weight: 700;">Hasło</label>
-          <input type="password" id="authPassInput" class="setting-input mono" placeholder="••••••" onkeydown="if(event.key==='Enter') submitPrivateLogin()" />
+          <input type="password" id="authPassInput" class="setting-input mono" placeholder="••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitPrivateLogin()" />
         </div>
         <div id="authErrorLogin" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 2px;">
           <button type="button" class="btn btn-accent" style="width: 100%; justify-content: center; padding: 10px 16px; font-weight: 700;" onclick="submitPrivateLogin()" id="btnAuthSubmitLogin">Zaloguj się →</button>
           <button type="button" class="btn-link" onclick="openForgotPassStep()" id="btnOpenForgotPass" style="align-self: center; font-size: 12.5px; padding: 4px 6px;">❓ Zapomniałem hasła</button>
         </div>
-      </div>
+      </form>
 
       <!-- PANEL 2: SELF-REGISTRATION -->
-      <div id="authPanelRegister" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <form id="authPanelRegister" class="hidden" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 12px;">
         <div class="setting-field">
           <label for="regLoginInput" id="lblRegLogin" style="font-weight: 700;">Wymyśl login (małe litery, cyfry, _, -, .)</label>
-          <input type="text" id="regLoginInput" class="setting-input mono" placeholder="np. jan_k" />
+          <input type="text" id="regLoginInput" class="setting-input mono" placeholder="np. jan_k" autocomplete="username" />
         </div>
         <div class="settings-grid-2" style="gap: 10px;">
           <div class="setting-field">
             <label for="regPass1Input" id="lblRegPass1" style="font-weight: 700;">Hasło (min. 4 znaki)</label>
-            <input type="password" id="regPass1Input" class="setting-input mono" placeholder="••••••" />
+            <input type="password" id="regPass1Input" class="setting-input mono" placeholder="••••••" autocomplete="new-password" />
           </div>
           <div class="setting-field">
             <label for="regPass2Input" id="lblRegPass2" style="font-weight: 700;">Powtórz hasło</label>
-            <input type="password" id="regPass2Input" class="setting-input mono" placeholder="••••••" />
+            <input type="password" id="regPass2Input" class="setting-input mono" placeholder="••••••" autocomplete="new-password" />
           </div>
         </div>
         <div class="setting-field">
           <label for="regBaseRateInput" id="lblRegRate" style="font-weight: 700;">Domyślna stawka godzinowa (zł/h)</label>
-          <input type="number" inputmode="decimal" step="0.10" min="1" id="regBaseRateInput" class="setting-input mono" value="34.40" onkeydown="if(event.key==='Enter') submitPrivateRegistration()" />
+          <input type="number" inputmode="decimal" step="0.10" min="1" id="regBaseRateInput" class="setting-input mono" value="34.40" autocomplete="off" onkeydown="if(event.key==='Enter') submitPrivateRegistration()" />
         </div>
         <div id="authErrorRegister" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
         <div class="auth-panel-actions-row">
           <button type="button" class="btn btn-secondary hidden" id="btnBackFromRegister" onclick="goBackFromAuthSubpanel()">← Wróć</button>
           <button type="button" class="btn btn-accent" style="flex: 1; justify-content: center; padding: 10px 16px; font-weight: 700;" onclick="submitPrivateRegistration()" id="btnRegSubmit">Utwórz zaszyfrowane konto →</button>
         </div>
-      </div>
+      </form>
 
       <!-- PANEL 3: FORGOT PASSWORD REQUEST -->
-      <div id="authPanelForgot" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <form id="authPanelForgot" class="hidden" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 12px;">
         <div id="forgotInfoBanner" style="padding: 10px 12px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); font-size: 12.5px; line-height: 1.45;">
           Wyślij zgłoszenie resetu hasła. Po ręcznym zatwierdzeniu przez twórcę aplikacji ustawisz nowe hasło przy kolejnym logowaniu bez utraty swoich zapisanych godzin.
         </div>
         <div class="setting-field">
           <label for="forgotLoginInput" id="lblForgotLogin" style="font-weight: 700;">Twój login</label>
-          <input type="text" id="forgotLoginInput" class="setting-input mono" placeholder="np. jan_k" />
+          <input type="text" id="forgotLoginInput" class="setting-input mono" placeholder="np. jan_k" autocomplete="off" />
         </div>
         <div class="setting-field">
           <label for="forgotNoteInput" id="lblForgotNote" style="font-weight: 700;">Kontakt / wiadomość (np. Telegram lub imię — opcjonalnie)</label>
-          <input type="text" id="forgotNoteInput" class="setting-input" placeholder="@telegram / wiadomość..." onkeydown="if(event.key==='Enter') submitForgotPassRequest()" />
+          <input type="text" id="forgotNoteInput" class="setting-input" placeholder="@telegram / wiadomość..." autocomplete="off" onkeydown="if(event.key==='Enter') submitForgotPassRequest()" />
         </div>
         <div id="authErrorForgot" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
         <div id="authSuccessForgot" class="hidden" style="padding: 10px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.38); font-size: 12.5px; line-height: 1.45; color: #6ee7b7; font-weight: 600;"></div>
@@ -5303,27 +5305,27 @@ html[data-motion="off"] *::after {
           <button type="button" class="btn btn-secondary" onclick="goBackFromAuthSubpanel()" id="btnBackFromForgot">← Wróć</button>
           <button type="button" class="btn btn-accent" onclick="submitForgotPassRequest()" id="btnSendForgotRequest">Wyślij prośbę o reset</button>
         </div>
-      </div>
+      </form>
 
       <!-- PANEL 4: COMPLETE RESET AFTER DEVELOPER APPROVAL -->
-      <div id="authPanelResetPending" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <form id="authPanelResetPending" class="hidden" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 12px;">
         <div id="resetPendingGreeting" style="padding: 11px 13px; border-radius: 10px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.38); font-size: 12.5px; line-height: 1.45;">
           🔓 Reset hasła został zatwierdzony! Ustaw nowe hasło — wszystkie Twoje godziny i dane zostaną zachowane:
         </div>
         <div class="setting-field">
           <label for="resetNewPass1" id="lblResetNewPass1" style="font-weight: 700;">Nowe hasło (min. 4 znaki)</label>
-          <input type="password" id="resetNewPass1" class="setting-input mono" placeholder="••••••" />
+          <input type="password" id="resetNewPass1" class="setting-input mono" placeholder="••••••" autocomplete="new-password" />
         </div>
         <div class="setting-field">
           <label for="resetNewPass2" id="lblResetNewPass2" style="font-weight: 700;">Powtórz nowe hasło</label>
-          <input type="password" id="resetNewPass2" class="setting-input mono" placeholder="••••••" onkeydown="if(event.key==='Enter') submitCompletePasswordReset()" />
+          <input type="password" id="resetNewPass2" class="setting-input mono" placeholder="••••••" autocomplete="new-password" onkeydown="if(event.key==='Enter') submitCompletePasswordReset()" />
         </div>
         <div id="authErrorResetPending" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
         <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 2px;">
           <button type="button" class="btn btn-secondary" onclick="goBackFromAuthSubpanel()" id="btnBackFromResetPending">← Wróć</button>
           <button type="button" class="btn btn-accent" onclick="submitCompletePasswordReset()" id="btnSubmitCompleteReset">Zapisz nowe hasło i wejdź</button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -6214,7 +6216,21 @@ function syncNotesWithLocal(incomingMonths) {
  */
 
 const LOCAL_CACHE_KEY = "epracy_priv_data_cache_v1";
+const NO_AUTOFILL_ATTRS = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"';
 let currentVault = null;
+
+function syncHiddenModalInputsDisabled() {
+  ["workerAuthModalBackdrop", "exportModalBackdrop"].forEach((modalId) => {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    const modalHidden = modal.classList.contains("hidden");
+    modal.querySelectorAll("input, select, textarea").forEach((el) => {
+      if (el.type === "checkbox") return;
+      const inHiddenSub = Boolean(el.closest(".hidden"));
+      el.disabled = modalHidden || inHiddenSub;
+    });
+  });
+}
 
 const DEFAULT_EXPORT_PROFILE = {
   imiona: "",
@@ -7873,7 +7889,7 @@ function renderOverviewHoursModePanel() {
       row.innerHTML = `
         <button type="button" class="preset-star-btn ${item.inRow ? "starred" : ""}"
           onclick="toggleCustomHoursInRow(${idx})" title="${t.starTooltip}">★</button>
-        <input type="text" inputmode="decimal" class="custom-hours-inp mono"
+        <input type="text" inputmode="decimal" ${NO_AUTOFILL_ATTRS} name="custom_hrs_${idx}" class="custom-hours-inp mono"
           value="${formatHoursByPref(item.hours, true)}"
           onblur="updateCustomHoursValue(${idx}, this)"
           onkeydown="if(event.key==='Enter'){this.blur();}" />
@@ -7995,7 +8011,7 @@ function renderOverviewRatesPanel() {
         <span class="rate-status-badge ${badgeClass}">${badgeLabel}</span>
       </div>
       <div class="rate-row-editor">
-        <input type="number" inputmode="decimal" step="0.01" min="0" class="ov-rate-input" id="ovRateInput_${m.id}"
+        <input type="number" inputmode="decimal" ${NO_AUTOFILL_ATTRS} name="month_rate_${m.id}" step="0.01" min="0" class="ov-rate-input" id="ovRateInput_${m.id}"
           value="${m.overrideRate !== null ? m.overrideRate : ""}"
           placeholder="${t.mRatePlaceholder}"
           onkeydown="if(event.key==='Enter') saveOverviewMonthRate(${m.id})" />
@@ -8258,7 +8274,7 @@ function renderMonthView() {
       tr.innerHTML = `
         <td class="${dayCellClass}" ${holidayTitleAttr}>${dayLabel}</td>
         <td class="cell-hours-input ${hasHours ? "has-hours" : ""}" id="cellHours_${d.day}">
-          <input type="text" inputmode="decimal" class="time-input hours-direct-input" id="inputHours_${d.day}"
+          <input type="text" inputmode="decimal" ${NO_AUTOFILL_ATTRS} name="shift_hrs_${d.day}" class="time-input hours-direct-input" id="inputHours_${d.day}"
             value="${displayHrsVal}" placeholder="—"
             onfocus="setActiveDay(${d.day})"
             onkeydown="handleHoursKeydown(event, ${d.day})"
@@ -8278,7 +8294,7 @@ function renderMonthView() {
       tr.innerHTML = `
         <td class="${dayCellClass}" ${holidayTitleAttr}>${dayLabel}</td>
         <td class="cell-time">
-          <input type="text" inputmode="decimal" class="time-input" id="inputFrom_${d.day}"
+          <input type="text" inputmode="decimal" ${NO_AUTOFILL_ATTRS} name="shift_start_${d.day}" class="time-input" id="inputFrom_${d.day}"
             value="${d.timeFrom}" placeholder="—"
             onfocus="setActiveDay(${d.day})"
             onkeydown="handleTimeKeydown(event, ${d.day}, 'from')"
@@ -8286,7 +8302,7 @@ function renderMonthView() {
         </td>
         <td class="cell-sep">-</td>
         <td class="cell-time">
-          <input type="text" inputmode="decimal" class="time-input" id="inputTo_${d.day}"
+          <input type="text" inputmode="decimal" ${NO_AUTOFILL_ATTRS} name="shift_end_${d.day}" class="time-input" id="inputTo_${d.day}"
             value="${d.timeTo}" placeholder="—"
             onfocus="setActiveDay(${d.day})"
             onkeydown="handleTimeKeydown(event, ${d.day}, 'to')"
@@ -8795,11 +8811,11 @@ function renderSettingsModal(highlightIdx = null) {
     row.innerHTML = `
       <button type="button" class="preset-star-btn ${p.inRow ? "starred" : ""}"
         onclick="togglePresetInRow(${idx})" title="${t.starTooltip}">★</button>
-      <input type="text" inputmode="decimal" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="from" value="${p.from}"
+      <input type="text" inputmode="decimal" ${NO_AUTOFILL_ATTRS} name="preset_from_${idx}" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="from" value="${p.from}"
         onblur="updatePresetTime(${idx}, 'from', this)"
         onkeydown="if(event.key==='Enter'){this.blur();}" />
       <span style="text-align:center; color:var(--text-muted); font-weight:700;">–</span>
-      <input type="text" inputmode="decimal" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="to" value="${p.to}"
+      <input type="text" inputmode="decimal" ${NO_AUTOFILL_ATTRS} name="preset_to_${idx}" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="to" value="${p.to}"
         onblur="updatePresetTime(${idx}, 'to', this)"
         onkeydown="if(event.key==='Enter'){this.blur();}" />
       <span class="preset-dur-badge" id="presetDurBadge_${idx}">${dur} h</span>
@@ -9002,6 +9018,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   applyTheme();
   replayViewEnter(document.getElementById(currentView === "overview" ? "viewOverview" : "viewMonth"));
+  syncHiddenModalInputsDisabled();
   fetchInitialData();
 });
 
@@ -9462,6 +9479,7 @@ function openExportModal() {
   const backdrop = document.getElementById("exportModalBackdrop");
   backdrop.classList.remove("closing");
   backdrop.classList.remove("hidden");
+  syncHiddenModalInputsDisabled();
 }
 
 function closeExportModal() {
@@ -9469,13 +9487,16 @@ function closeExportModal() {
   if (!backdrop || backdrop.classList.contains("hidden")) return;
   if (getMotion() === "off") {
     backdrop.classList.add("hidden");
+    syncHiddenModalInputsDisabled();
     return;
   }
   if (backdrop.classList.contains("closing")) return;
   backdrop.classList.add("closing");
+  backdrop.querySelectorAll("input:not([type='checkbox']), select, textarea").forEach((el) => { el.disabled = true; });
   setTimeout(() => {
     backdrop.classList.remove("closing");
     backdrop.classList.add("hidden");
+    syncHiddenModalInputsDisabled();
   }, 190);
 }
 
@@ -10490,6 +10511,7 @@ function switchAuthTab(mode) {
   ["authErrorLogin", "authErrorRegister", "authErrorForgot", "authSuccessForgot", "authErrorResetPending"].forEach((id) => {
     document.getElementById(id)?.classList.add("hidden");
   });
+  syncHiddenModalInputsDisabled();
 }
 
 function openWorkerAuthModal() {
@@ -10519,6 +10541,7 @@ function openWorkerAuthModal() {
 
   const backdrop = document.getElementById("workerAuthModalBackdrop");
   if (backdrop) backdrop.classList.remove("hidden");
+  syncHiddenModalInputsDisabled();
   if (!loggedIn) {
     setTimeout(() => {
       if (loginInp && !loginInp.value) loginInp.focus();
@@ -10532,6 +10555,9 @@ function closeWorkerAuthModal() {
   if (!sess || !sess.login) return;
   const backdrop = document.getElementById("workerAuthModalBackdrop");
   if (backdrop) backdrop.classList.add("hidden");
+  const passEl = document.getElementById("authPassInput");
+  if (passEl) passEl.value = "";
+  syncHiddenModalInputsDisabled();
 }
 
 function handleAuthBackdropClick(e) {
@@ -10544,6 +10570,7 @@ function toggleChangeOwnPassBox() {
   const box = document.getElementById("authChangeOwnPassBox");
   if (!box) return;
   box.classList.toggle("hidden");
+  syncHiddenModalInputsDisabled();
   document.getElementById("ownChangePassErr")?.classList.add("hidden");
   if (!box.classList.contains("hidden")) {
     document.getElementById("ownOldPassInp").value = "";
@@ -10846,6 +10873,7 @@ function hydrateFromVault(login, vaultObj) {
   renderDynamicYearSwitch();
   renderApp();
   updateYearLabelsInDom();
+  syncHiddenModalInputsDisabled();
 }
 
 window.addEventListener("storage", (e) => {
