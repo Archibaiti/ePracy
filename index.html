@@ -1770,6 +1770,159 @@ html[data-theme="light"] .replica-earned strong {
   flex-shrink: 0;
 }
 
+/* Hours Input Mode & Format Panel in Overview */
+.hours-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.hours-mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  min-width: 0;
+}
+
+.hours-mode-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.hours-mode-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+#hoursModeSegmented button.active,
+#hoursFormatSegmented button.active,
+#hoursPresetsSourceSegmented button.active {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  box-shadow: inset 0 0 0 1px var(--accent-bright);
+}
+
+.hours-presets-config-box {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hours-presets-config-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hours-presets-source-switch {
+  flex-shrink: 0;
+}
+
+.derived-hours-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.derived-hours-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.derived-hours-chip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-med);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.derived-hours-chip.is-starred {
+  border-color: var(--accent-bright);
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.custom-hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.custom-hours-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 120px) 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-light);
+}
+
+.custom-hours-inp {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--border-med);
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.custom-hours-preview {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Days Table: Direct Hours Input Mode */
+.days-table.mode-hours th.col-from,
+.days-table.mode-hours th.col-sep,
+.days-table.mode-hours th.col-to {
+  display: none !important;
+}
+
+.days-table.mode-hours th.col-hours {
+  width: 120px;
+}
+
+.cell-hours-input {
+  padding: 2px 4px !important;
+  background: var(--bg-panel);
+}
+
+.cell-hours-input.has-hours {
+  background: var(--accent-soft);
+}
+
+.cell-hours-input.has-hours .hours-direct-input {
+  color: var(--accent-soft-text);
+  font-weight: 700;
+}
+
 /* ==========================================================================
    SETTINGS MODAL OVERLAY (Wider 860px, spacious segmented buttons & palette cards)
    ========================================================================== */
@@ -3786,11 +3939,46 @@ html[data-motion="off"] *::after {
   /* Overview Sub-Tabs & Rates Manager on Phone */
   .overview-subtabs {
     width: 100%;
+    flex-wrap: nowrap;
   }
 
   .overview-subtabs button {
-    flex: 1 1 50%;
-    padding: 8px 6px;
+    flex: 1 1 0;
+    padding: 7px 4px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .hours-mode-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hours-mode-card {
+    padding: 11px;
+  }
+
+  #hoursModeSegmented button,
+  #hoursFormatSegmented button,
+  #hoursPresetsSourceSegmented button {
+    flex: 1 1 100%;
+    font-size: 12px;
+  }
+
+  .hours-presets-config-box {
+    padding: 11px;
+  }
+
+  .hours-presets-source-switch {
+    width: 100%;
+  }
+
+  .custom-hours-row {
+    grid-template-columns: 34px minmax(0, 1fr) auto 34px;
+  }
+
+  .custom-hours-inp {
+    font-size: 16px;
   }
 
   .quick-rate-box {
@@ -4003,6 +4191,18 @@ html[data-motion="off"] *::after {
 
   .cell-actions .mini-btn.clear-btn {
     padding: 2px 3.5px;
+  }
+
+  /* Direct Hours Mode column widths on narrow phones */
+  .days-table.mode-hours th.col-day { width: 56px; }
+  .days-table.mode-hours th.col-hours { width: 72px; }
+  .days-table.mode-hours th.col-earned { width: auto; }
+  .days-table.mode-hours th.col-note { width: 26px; }
+  .days-table.mode-hours th.col-actions { width: 84px; }
+
+  .days-table.mode-hours .hours-direct-input {
+    font-size: 15px;
+    padding: 4px 2px;
   }
 
   /* Limit inline quick-select buttons in table rows to 2 templates + clear on phones */
@@ -4330,7 +4530,8 @@ html[data-motion="off"] *::after {
         <div class="overview-subtabs-bar">
           <div class="segmented-control overview-subtabs" id="overviewSubTabs" role="tablist">
             <button type="button" class="active" id="btnOvTabSummary" role="tab" onclick="setOverviewTab('summary')">📊 Podsumowanie</button>
-            <button type="button" id="btnOvTabRates" role="tab" onclick="setOverviewTab('rates')">💰 Stawki godzinowe</button>
+            <button type="button" id="btnOvTabRates" role="tab" onclick="setOverviewTab('rates')">💰 Stawki</button>
+            <button type="button" id="btnOvTabHoursMode" role="tab" onclick="setOverviewTab('hours_mode')">⏱ Tryb godzin</button>
           </div>
         </div>
 
@@ -4432,13 +4633,68 @@ html[data-motion="off"] *::after {
               </div>
               <div class="quick-rate-field">
                 <label for="quickRateValueInput" id="lblQuickRateValue">Nowa stawka (zł/h)</label>
-                <input type="number" step="0.01" min="0" id="quickRateValueInput" class="setting-input mono" placeholder="np. 35.50" onkeydown="if(event.key==='Enter') applyQuickOverviewRate()" />
+                <input type="number" inputmode="decimal" step="0.01" min="0" id="quickRateValueInput" class="setting-input mono" placeholder="np. 35.50" onkeydown="if(event.key==='Enter') applyQuickOverviewRate()" />
               </div>
               <button type="button" class="btn btn-amber quick-rate-submit" id="btnApplyQuickRate" onclick="applyQuickOverviewRate()">Zastosuj stawkę</button>
             </div>
 
             <!-- 12-Month Rate Timeline -->
             <div class="rates-timeline-list" id="ratesTimelineList"></div>
+          </section>
+        </div>
+
+        <!-- Dedicated Hours Input Mode, Format & Hours Presets Tab -->
+        <div id="overviewTabHoursMode" class="overview-tab-content hidden">
+          <section class="panel hours-mode-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="ovHoursModeTitle">Tryb wpisywania i wyświetlania godzin</h2>
+                <p class="panel-desc" id="ovHoursModeDesc">Wybierz, czy chcesz wpisywać godziny zmiany (Od–Do), czy bezpośrednio ilość przepracowanych godzin. Twoje dotychczasowe dane pozostają bezpieczne.</p>
+              </div>
+            </div>
+
+            <div class="hours-mode-grid">
+              <div class="hours-mode-card">
+                <label class="hours-mode-label" id="lblTimeInputMode">Tryb wpisywania w tabeli dni</label>
+                <div class="segmented-control" id="hoursModeSegmented">
+                  <button type="button" data-hmode-opt="range" onclick="updateSetting('timeInputMode', 'range')" id="optHModeRange">⏱ Od – Do (08:00–16:00)</button>
+                  <button type="button" data-hmode-opt="hours" onclick="updateSetting('timeInputMode', 'hours')" id="optHModeHours">🔢 Ilość godzin (8,5 / 8:30)</button>
+                </div>
+                <p class="hours-mode-hint" id="hintTimeInputMode">W trybie „Ilość godzin” tabela ukrywa kolumny Od/Do i zostawia jedno wygodne pole do wpisania godzin.</p>
+              </div>
+
+              <div class="hours-mode-card">
+                <label class="hours-mode-label" id="lblHoursDisplayFormat">Format wyświetlania godzin po wpisaniu</label>
+                <div class="segmented-control" id="hoursFormatSegmented">
+                  <button type="button" data-hfmt-opt="decimal" onclick="updateSetting('hoursDisplayFormat', 'decimal')" id="optHFmtDecimal">8,5 (dziesiętny)</button>
+                  <button type="button" data-hfmt-opt="hhmm" onclick="updateSetting('hoursDisplayFormat', 'hhmm')" id="optHFmtHhmm">8:30 (godz:min)</button>
+                </div>
+                <p class="hours-mode-hint" id="hintHoursDisplayFormat">Wpisywać możesz zawsze dowolnie: 8, 8.5, 8,5, 8:30 lub 830 — po zatwierdzeniu wyświetli się w wybranym formacie.</p>
+              </div>
+            </div>
+
+            <div class="hours-presets-config-box">
+              <div class="hours-presets-config-top">
+                <div>
+                  <h3 class="settings-section-title" id="lblHoursPresetsSource">⚡ Szybkie przyciski (dla trybu „Ilość godzin”)</h3>
+                  <p class="settings-sec-desc" id="descHoursPresetsSource">Możesz automatycznie pobierać długości z szablonów zmian lub ustawić własną listę godzin.</p>
+                </div>
+                <div class="segmented-control hours-presets-source-switch" id="hoursPresetsSourceSegmented">
+                  <button type="button" data-hpsrc-opt="fromShifts" onclick="updateSetting('hoursPresetsSource', 'fromShifts')" id="optHpSrcShifts">🔗 Z szablonów zmian</button>
+                  <button type="button" data-hpsrc-opt="custom" onclick="updateSetting('hoursPresetsSource', 'custom')" id="optHpSrcCustom">✏️ Własne wartości</button>
+                </div>
+              </div>
+
+              <div id="derivedHoursPresetsWrap" class="derived-hours-wrap">
+                <div class="derived-hours-chips" id="derivedHoursPresetsPreview"></div>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="openSettingsModal()" id="btnEditShiftTemplatesFromMode">⚙️ Edytuj szablony zmian</button>
+              </div>
+
+              <div id="customHoursPresetsWrap" class="custom-hours-wrap hidden">
+                <div class="custom-hours-list" id="customHoursPresetsList"></div>
+                <button type="button" class="btn btn-sm btn-accent" onclick="addCustomHoursPreset()" id="btnAddCustomHoursPreset">+ Dodaj wartość (h)</button>
+              </div>
+            </div>
           </section>
         </div>
       </main>
@@ -4724,11 +4980,11 @@ html[data-motion="off"] *::after {
           <div class="settings-grid-2">
             <div class="setting-field">
               <label for="inpGoalHours" id="lblGoalHours">Цель по часам в месяц (ч)</label>
-              <input type="number" min="0" step="1" id="inpGoalHours" class="setting-input mono" placeholder="160" onchange="updateSetting('monthlyGoalHours', Number(this.value || 0))" />
+              <input type="number" inputmode="decimal" min="0" step="1" id="inpGoalHours" class="setting-input mono" placeholder="160" onchange="updateSetting('monthlyGoalHours', Number(this.value || 0))" />
             </div>
             <div class="setting-field">
               <label for="inpGoalEarnings" id="lblGoalEarnings">Цель по заработку в месяц (zł)</label>
-              <input type="number" min="0" step="50" id="inpGoalEarnings" class="setting-input mono" placeholder="5500" onchange="updateSetting('monthlyGoalEarnings', Number(this.value || 0))" />
+              <input type="number" inputmode="decimal" min="0" step="50" id="inpGoalEarnings" class="setting-input mono" placeholder="5500" onchange="updateSetting('monthlyGoalEarnings', Number(this.value || 0))" />
             </div>
           </div>
         </div>
@@ -5019,7 +5275,7 @@ html[data-motion="off"] *::after {
         </div>
         <div class="setting-field">
           <label for="regBaseRateInput" id="lblRegRate" style="font-weight: 700;">Domyślna stawka godzinowa (zł/h)</label>
-          <input type="number" step="0.10" min="1" id="regBaseRateInput" class="setting-input mono" value="34.40" onkeydown="if(event.key==='Enter') submitPrivateRegistration()" />
+          <input type="number" inputmode="decimal" step="0.10" min="1" id="regBaseRateInput" class="setting-input mono" value="34.40" onkeydown="if(event.key==='Enter') submitPrivateRegistration()" />
         </div>
         <div id="authErrorRegister" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
         <div class="auth-panel-actions-row">
@@ -6016,6 +6272,16 @@ const DEFAULT_SETTINGS = {
   colorVibrancy: "vibrant",    // 'vibrant' | 'neutral'
   animationLevel: "full",      // 'full' | 'reduced' | 'off' (stored locally per device)
   tableDensity: "normal",      // 'normal' | 'compact'
+  timeInputMode: "range",      // 'range' | 'hours'
+  hoursDisplayFormat: "decimal", // 'decimal' | 'hhmm'
+  hoursPresetsSource: "fromShifts", // 'fromShifts' | 'custom'
+  customHoursPresets: [
+    { hours: 4, inRow: false },
+    { hours: 6, inRow: false },
+    { hours: 8, inRow: true },
+    { hours: 10, inRow: true },
+    { hours: 12, inRow: false },
+  ],
   sidebarMonthFormat: "pl",    // 'both' | 'pl' | 'ru'
   startupView: "last",         // 'last' | 'current' | 'overview'
   showHeaderLangSwitch: false,
@@ -6049,12 +6315,18 @@ function loadUserSettings() {
     const cleanPresets = Array.isArray(cleanParsed.shiftPresets)
       ? cleanParsed.shiftPresets.filter((p) => p && !p.__meta && p.from && p.to)
       : [];
+    const cleanHoursPresets = Array.isArray(cleanParsed.customHoursPresets)
+      ? cleanParsed.customHoursPresets.filter((p) => p && Number(p.hours) > 0)
+      : [];
     return {
       ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
       ...cleanParsed,
       shiftPresets: cleanPresets.length > 0
         ? cleanPresets
         : JSON.parse(JSON.stringify(DEFAULT_SETTINGS.shiftPresets)),
+      customHoursPresets: cleanHoursPresets.length > 0
+        ? cleanHoursPresets
+        : JSON.parse(JSON.stringify(DEFAULT_SETTINGS.customHoursPresets)),
     };
   } catch (e) {
     return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
@@ -6132,6 +6404,9 @@ function applyCloudSettings(cloudSettings) {
     "colorPalette",
     "colorVibrancy",
     "tableDensity",
+    "timeInputMode",
+    "hoursDisplayFormat",
+    "hoursPresetsSource",
     "sidebarMonthFormat",
     "startupView",
     "showRowQuickButtons",
@@ -6204,6 +6479,60 @@ function formatDurationHhmm(decimalHours) {
   return `${h}:${String(m).padStart(2, "0")}`;
 }
 
+function parseFlexibleHoursInput(raw) {
+  if (raw === null || raw === undefined) return null;
+  let s = String(raw).trim().toLowerCase().replace(/[hч\s]+$/g, "").trim();
+  if (!s) return null;
+
+  if (s.includes(":")) {
+    const parts = s.split(":");
+    if (parts.length !== 2) return null;
+    const hh = parseInt(parts[0], 10);
+    const mm = parseInt(parts[1], 10);
+    if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 24 || mm < 0 || mm >= 60) return null;
+    const hrs = hh + mm / 60;
+    return hrs > 0 && hrs <= 24 ? Math.round(hrs * 10000) / 10000 : null;
+  }
+
+  if (/^\d{3,4}$/.test(s)) {
+    const hh = parseInt(s.slice(0, s.length - 2), 10);
+    const mm = parseInt(s.slice(-2), 10);
+    if (hh >= 0 && hh <= 24 && mm >= 0 && mm < 60) {
+      const hrs = hh + mm / 60;
+      return hrs > 0 && hrs <= 24 ? Math.round(hrs * 10000) / 10000 : null;
+    }
+  }
+
+  const normalized = s.replace(",", ".");
+  if (!/^\d+(\.\d+)?$/.test(normalized)) return null;
+  const val = parseFloat(normalized);
+  if (isNaN(val) || val <= 0 || val > 24) return null;
+  return Math.round(val * 10000) / 10000;
+}
+
+function formatDecimalHoursClean(hrs) {
+  const rounded = Math.round(Number(hrs || 0) * 100) / 100;
+  if (rounded <= 0) return "0";
+  return String(rounded).replace(".", ",");
+}
+
+function formatHoursByPref(hrs, allowEmpty = false) {
+  if (!hrs || Number(hrs) <= 0) {
+    return allowEmpty ? "" : (userSettings.hoursDisplayFormat === "hhmm" ? "0:00" : "0");
+  }
+  if (userSettings.hoursDisplayFormat === "hhmm") {
+    return formatDurationHhmm(Number(hrs));
+  }
+  return formatDecimalHoursClean(Number(hrs));
+}
+
+function formatShortHoursChip(hrs) {
+  if (userSettings.hoursDisplayFormat === "hhmm") {
+    return formatDurationHhmm(Number(hrs));
+  }
+  return `${formatDecimalHoursClean(Number(hrs))}h`;
+}
+
 function recalculateStateClient(state) {
   const yr = Number(state.year || (typeof activeYear !== "undefined" ? activeYear : 2026));
   let currentRate = Number(state.baseRate) > 0 ? Number(state.baseRate) : 34.4;
@@ -6247,8 +6576,10 @@ function recalculateStateClient(state) {
       dayObj.weekday = weekday;
       dayObj.timeFrom = (dayObj.timeFrom || "").trim();
       dayObj.timeTo = (dayObj.timeTo || "").trim();
+      const hasManual = dayObj.manualHours !== undefined && dayObj.manualHours !== null && Number(dayObj.manualHours) > 0;
+      dayObj.manualHours = hasManual ? Math.round(Number(dayObj.manualHours) * 10000) / 10000 : null;
 
-      const hrs = computeDayHours(dayObj.timeFrom, dayObj.timeTo);
+      const hrs = hasManual ? dayObj.manualHours : computeDayHours(dayObj.timeFrom, dayObj.timeTo);
       const earn = Math.round(hrs * currentRate * 100) / 100;
 
       dayObj.hoursDecimal = Math.round(hrs * 100) / 100;
@@ -6374,7 +6705,28 @@ const I18N = {
     ovKpiRateLabel: "ДЕЙСТВУЮЩАЯ СТАВКА (ДЕКАБРЬ)",
     ovKpiRateSub: "Нажмите, чтобы изменить ставку →",
     ovTabSummary: "📊 Сводка",
-    ovTabRates: "💰 Почасовые ставки",
+    ovTabRates: "💰 Ставки",
+    ovTabHoursMode: "⏱ Режим часов",
+    ovHoursModeTitle: "Режим ввода и отображения часов",
+    ovHoursModeDesc: "Выберите, как заполнять смены: временем (От–До) или сразу количеством отработанных часов. Все прежние данные сохраняются.",
+    lblTimeInputMode: "Режим ввода в таблице дней",
+    optHModeRange: "⏱ От – До (08:00–16:00)",
+    optHModeHours: "🔢 Количество часов (8,5 / 8:30)",
+    hintTimeInputMode: "В режиме «Количество часов» таблица скрывает колонки От/До и оставляет одно удобное поле для ввода часов.",
+    lblHoursDisplayFormat: "Формат отображения часов после ввода",
+    optHFmtDecimal: "8,5 (десятичный)",
+    optHFmtHhmm: "8:30 (чч:мм)",
+    hintHoursDisplayFormat: "Вводить можно в любом виде: 8, 8.5, 8,5, 8:30 или 830 — после ввода число покажется в выбранном формате.",
+    lblHoursPresetsSource: "⚡ Быстрые кнопки (для режима «Количество часов»)",
+    descHoursPresetsSource: "Можно автоматически брать длительность из шаблонов смен или настроить свой список часов.",
+    optHpSrcShifts: "🔗 Из шаблонов смен",
+    optHpSrcCustom: "✏️ Свои значения",
+    btnEditShiftTemplatesFromMode: "⚙️ Настроить шаблоны смен",
+    btnAddCustomHoursPreset: "+ Добавить значение (ч)",
+    mTableDescHours: "Вводите часы как 8, 8.5, 8,5 или 8:30. Перемещение между днями — стрелками ↑ / ↓ или Enter.",
+    sidePresetsTitleHours: "Быстрый выбор часов",
+    sidePresetsDescHours: "Кликните на любой день в таблице и выберите количество часов:",
+    toastInvalidHours: "Введите часы от 0,1 до 24 (например: 8, 8.5 или 8:30)",
     ovChartTitle: "Динамика заработка по месяцам (2026)",
     ovChartDesc: "Нажмите на столбец любого месяца, чтобы перейти к заполнению его смен",
     legendEarned: "Заработок (zł)",
@@ -6571,7 +6923,28 @@ const I18N = {
     ovKpiRateLabel: "AKTUALNA STAWKA (GRUDZIEŃ)",
     ovKpiRateSub: "Kliknij, aby zmienić stawkę →",
     ovTabSummary: "📊 Podsumowanie",
-    ovTabRates: "💰 Stawki godzinowe",
+    ovTabRates: "💰 Stawki",
+    ovTabHoursMode: "⏱ Tryb godzin",
+    ovHoursModeTitle: "Tryb wpisywania i wyświetlania godzin",
+    ovHoursModeDesc: "Wybierz, czy chcesz wpisywać godziny zmiany (Od–Do), czy bezpośrednio ilość przepracowanych godzin. Twoje dotychczasowe dane pozostają bezpieczne.",
+    lblTimeInputMode: "Tryb wpisywania w tabeli dni",
+    optHModeRange: "⏱ Od – Do (08:00–16:00)",
+    optHModeHours: "🔢 Ilość godzin (8,5 / 8:30)",
+    hintTimeInputMode: "W trybie „Ilość godzin” tabela ukrywa kolumny Od/Do i zostawia jedno wygodne pole do wpisania godzin.",
+    lblHoursDisplayFormat: "Format wyświetlania godzin po wpisaniu",
+    optHFmtDecimal: "8,5 (dziesiętny)",
+    optHFmtHhmm: "8:30 (godz:min)",
+    hintHoursDisplayFormat: "Wpisywać możesz zawsze dowolnie: 8, 8.5, 8,5, 8:30 lub 830 — po zatwierdzeniu wyświetli się w wybranym formacie.",
+    lblHoursPresetsSource: "⚡ Szybkie przyciski (dla trybu „Ilość godzin”)",
+    descHoursPresetsSource: "Możesz automatycznie pobierać długości z szablonów zmian lub ustawić własną listę godzin.",
+    optHpSrcShifts: "🔗 Z szablonów zmian",
+    optHpSrcCustom: "✏️ Własne wartości",
+    btnEditShiftTemplatesFromMode: "⚙️ Edytuj szablony zmian",
+    btnAddCustomHoursPreset: "+ Dodaj wartość (h)",
+    mTableDescHours: "Wpisz liczbę godzin jako 8, 8.5, 8,5 lub 8:30. Poruszanie się między dniami — strzałki ↑ / ↓ lub Enter.",
+    sidePresetsTitleHours: "Szybkie wartości godzin",
+    sidePresetsDescHours: "Kliknij dowolny dzień w tabeli i wybierz liczbę godzin:",
+    toastInvalidHours: "Wpisz liczbę godzin od 0,1 do 24 (np. 8, 8.5 lub 8:30)",
     ovChartTitle: "Dynamika zarobków według miesięcy (2026)",
     ovChartDesc: "Kliknij wybrany miesiąc na wykresie, aby przejść do edycji jego dni pracy",
     legendEarned: "Zarobiono (zł)",
@@ -6844,7 +7217,7 @@ async function performUndo() {
       currentView = "month";
       currentMonthId = action.monthId;
     }
-    await saveDayToServer(action.monthId, action.day, action.prevFrom, action.prevTo, true);
+    await saveDayToServer(action.monthId, action.day, action.prevFrom, action.prevTo, true, undefined, action.prevManualHours ?? null);
     showToast(I18N[currentLang].toastUndone);
   } else if (action.type === "rate") {
     await updateMonthRate(action.monthId, action.prevRate ?? "", true);
@@ -6882,7 +7255,7 @@ async function performRedo() {
       currentView = "month";
       currentMonthId = action.monthId;
     }
-    await saveDayToServer(action.monthId, action.day, action.newFrom, action.newTo, true);
+    await saveDayToServer(action.monthId, action.day, action.newFrom, action.newTo, true, undefined, action.newManualHours ?? null);
     showToast(I18N[currentLang].toastRedone);
   } else if (action.type === "rate") {
     await updateMonthRate(action.monthId, action.newRate ?? "", true);
@@ -7080,14 +7453,21 @@ function scrollActiveNavIntoStrip(smooth = true) {
 }
 
 function setOverviewTab(tab) {
-  currentOverviewTab = tab === "rates" ? "rates" : "summary";
+  currentOverviewTab = (tab === "rates" || tab === "hours_mode") ? tab : "summary";
+  const isSummary = currentOverviewTab === "summary";
   const isRates = currentOverviewTab === "rates";
-  document.getElementById("btnOvTabSummary")?.classList.toggle("active", !isRates);
+  const isHoursMode = currentOverviewTab === "hours_mode";
+  document.getElementById("btnOvTabSummary")?.classList.toggle("active", isSummary);
   document.getElementById("btnOvTabRates")?.classList.toggle("active", isRates);
-  document.getElementById("overviewTabSummary")?.classList.toggle("hidden", isRates);
+  document.getElementById("btnOvTabHoursMode")?.classList.toggle("active", isHoursMode);
+  document.getElementById("overviewTabSummary")?.classList.toggle("hidden", !isSummary);
   document.getElementById("overviewTabRates")?.classList.toggle("hidden", !isRates);
+  document.getElementById("overviewTabHoursMode")?.classList.toggle("hidden", !isHoursMode);
   if (isRates && appState) {
     renderOverviewRatesPanel();
+  }
+  if (isHoursMode) {
+    renderOverviewHoursModePanel();
   }
 }
 
@@ -7103,7 +7483,7 @@ function selectView(view, monthId = null, ovTab = null) {
   const prevView = currentView;
   currentView = view;
   if (view === "overview") {
-    if (ovTab === "summary" || ovTab === "rates") {
+    if (ovTab === "summary" || ovTab === "rates" || ovTab === "hours_mode") {
       currentOverviewTab = ovTab;
     }
     Object.keys(numberCache).filter((k) => k.startsWith("ov")).forEach((k) => delete numberCache[k]);
@@ -7299,13 +7679,19 @@ function renderOverviewView() {
 
   const btnSummary = document.getElementById("btnOvTabSummary");
   const btnRates = document.getElementById("btnOvTabRates");
+  const btnHoursMode = document.getElementById("btnOvTabHoursMode");
   if (btnSummary) btnSummary.textContent = t.ovTabSummary;
   if (btnRates) btnRates.textContent = t.ovTabRates;
+  if (btnHoursMode) btnHoursMode.textContent = t.ovTabHoursMode;
+  const isSummaryTab = currentOverviewTab === "summary";
   const isRatesTab = currentOverviewTab === "rates";
-  btnSummary?.classList.toggle("active", !isRatesTab);
+  const isHoursModeTab = currentOverviewTab === "hours_mode";
+  btnSummary?.classList.toggle("active", isSummaryTab);
   btnRates?.classList.toggle("active", isRatesTab);
-  document.getElementById("overviewTabSummary")?.classList.toggle("hidden", isRatesTab);
+  btnHoursMode?.classList.toggle("active", isHoursModeTab);
+  document.getElementById("overviewTabSummary")?.classList.toggle("hidden", !isSummaryTab);
   document.getElementById("overviewTabRates")?.classList.toggle("hidden", !isRatesTab);
+  document.getElementById("overviewTabHoursMode")?.classList.toggle("hidden", !isHoursModeTab);
 
   document.getElementById("ovKpiEarnedLabel").textContent = t.ovKpiEarnedLabel;
   animateValue("ovKpiEarnedVal", s.totalEarnings, fmtMoneyAnim);
@@ -7395,6 +7781,169 @@ function renderOverviewView() {
   `;
 
   renderOverviewRatesPanel();
+  renderOverviewHoursModePanel();
+}
+
+function getActiveHoursPresets() {
+  if (userSettings.hoursPresetsSource === "custom") {
+    const customList = Array.isArray(userSettings.customHoursPresets) ? userSettings.customHoursPresets : [];
+    return customList
+      .filter((p) => p && Number(p.hours) > 0)
+      .map((p) => ({ hours: Math.round(Number(p.hours) * 10000) / 10000, inRow: Boolean(p.inRow) }));
+  }
+
+  const byDuration = [];
+  const seen = new Map();
+  (userSettings.shiftPresets || []).forEach((p) => {
+    const dur = calcDurationHours(p.from, p.to);
+    if (!dur || dur <= 0) return;
+    const key = dur.toFixed(4);
+    if (seen.has(key)) {
+      if (p.inRow) seen.get(key).inRow = true;
+    } else {
+      const obj = { hours: dur, inRow: Boolean(p.inRow) };
+      seen.set(key, obj);
+      byDuration.push(obj);
+    }
+  });
+  return byDuration;
+}
+
+function renderOverviewHoursModePanel() {
+  const t = I18N[currentLang];
+  const setTxt = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el && txt !== undefined) el.textContent = txt;
+  };
+  setTxt("ovHoursModeTitle", t.ovHoursModeTitle);
+  setTxt("ovHoursModeDesc", t.ovHoursModeDesc);
+  setTxt("lblTimeInputMode", t.lblTimeInputMode);
+  setTxt("optHModeRange", t.optHModeRange);
+  setTxt("optHModeHours", t.optHModeHours);
+  setTxt("hintTimeInputMode", t.hintTimeInputMode);
+  setTxt("lblHoursDisplayFormat", t.lblHoursDisplayFormat);
+  setTxt("optHFmtDecimal", t.optHFmtDecimal);
+  setTxt("optHFmtHhmm", t.optHFmtHhmm);
+  setTxt("hintHoursDisplayFormat", t.hintHoursDisplayFormat);
+  setTxt("lblHoursPresetsSource", t.lblHoursPresetsSource);
+  setTxt("descHoursPresetsSource", t.descHoursPresetsSource);
+  setTxt("optHpSrcShifts", t.optHpSrcShifts);
+  setTxt("optHpSrcCustom", t.optHpSrcCustom);
+  setTxt("btnEditShiftTemplatesFromMode", t.btnEditShiftTemplatesFromMode);
+  setTxt("btnAddCustomHoursPreset", t.btnAddCustomHoursPreset);
+
+  const curMode = userSettings.timeInputMode === "hours" ? "hours" : "range";
+  const curFmt = userSettings.hoursDisplayFormat === "hhmm" ? "hhmm" : "decimal";
+  const curSrc = userSettings.hoursPresetsSource === "custom" ? "custom" : "fromShifts";
+
+  document.querySelectorAll("#hoursModeSegmented button").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-hmode-opt") === curMode);
+  });
+  document.querySelectorAll("#hoursFormatSegmented button").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-hfmt-opt") === curFmt);
+  });
+  document.querySelectorAll("#hoursPresetsSourceSegmented button").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-hpsrc-opt") === curSrc);
+  });
+
+  const derivedWrap = document.getElementById("derivedHoursPresetsWrap");
+  const customWrap = document.getElementById("customHoursPresetsWrap");
+  derivedWrap?.classList.toggle("hidden", curSrc !== "fromShifts");
+  customWrap?.classList.toggle("hidden", curSrc !== "custom");
+
+  const previewEl = document.getElementById("derivedHoursPresetsPreview");
+  if (previewEl) {
+    previewEl.innerHTML = "";
+    const derived = getActiveHoursPresetsFromShiftsOnly();
+    derived.forEach((p) => {
+      const chip = document.createElement("span");
+      chip.className = `derived-hours-chip mono${p.inRow ? " is-starred" : ""}`;
+      chip.textContent = `${p.inRow ? "★ " : ""}${formatShortHoursChip(p.hours)}`;
+      previewEl.appendChild(chip);
+    });
+  }
+
+  const customListEl = document.getElementById("customHoursPresetsList");
+  if (customListEl) {
+    customListEl.innerHTML = "";
+    const list = Array.isArray(userSettings.customHoursPresets) ? userSettings.customHoursPresets : [];
+    list.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "custom-hours-row";
+      row.innerHTML = `
+        <button type="button" class="preset-star-btn ${item.inRow ? "starred" : ""}"
+          onclick="toggleCustomHoursInRow(${idx})" title="${t.starTooltip}">★</button>
+        <input type="text" inputmode="decimal" class="custom-hours-inp mono"
+          value="${formatHoursByPref(item.hours, true)}"
+          onblur="updateCustomHoursValue(${idx}, this)"
+          onkeydown="if(event.key==='Enter'){this.blur();}" />
+        <span class="custom-hours-preview mono">${formatShortHoursChip(item.hours)}</span>
+        <button type="button" class="preset-del-btn" onclick="removeCustomHoursPreset(${idx})" title="✕">✕</button>
+      `;
+      customListEl.appendChild(row);
+    });
+  }
+}
+
+function getActiveHoursPresetsFromShiftsOnly() {
+  const byDuration = [];
+  const seen = new Map();
+  (userSettings.shiftPresets || []).forEach((p) => {
+    const dur = calcDurationHours(p.from, p.to);
+    if (!dur || dur <= 0) return;
+    const key = dur.toFixed(4);
+    if (seen.has(key)) {
+      if (p.inRow) seen.get(key).inRow = true;
+    } else {
+      const obj = { hours: dur, inRow: Boolean(p.inRow) };
+      seen.set(key, obj);
+      byDuration.push(obj);
+    }
+  });
+  return byDuration;
+}
+
+function addCustomHoursPreset() {
+  if (!Array.isArray(userSettings.customHoursPresets)) {
+    userSettings.customHoursPresets = [];
+  }
+  userSettings.customHoursPresets.push({ hours: 8, inRow: false });
+  saveUserSettings(true);
+  renderOverviewHoursModePanel();
+  renderApp();
+}
+
+function toggleCustomHoursInRow(idx) {
+  const list = userSettings.customHoursPresets || [];
+  if (!list[idx]) return;
+  list[idx].inRow = !list[idx].inRow;
+  saveUserSettings(true);
+  renderOverviewHoursModePanel();
+  renderApp();
+}
+
+function updateCustomHoursValue(idx, inpEl) {
+  const list = userSettings.customHoursPresets || [];
+  if (!list[idx]) return;
+  const parsed = parseFlexibleHoursInput(inpEl.value);
+  if (parsed && parsed > 0) {
+    list[idx].hours = parsed;
+    saveUserSettings(true);
+    renderOverviewHoursModePanel();
+    renderApp();
+  } else {
+    showToast(I18N[currentLang].toastInvalidHours, true);
+    inpEl.value = formatHoursByPref(list[idx].hours, true);
+  }
+}
+
+function removeCustomHoursPreset(idx) {
+  const list = userSettings.customHoursPresets || [];
+  if (list.length <= 1) return;
+  list.splice(idx, 1);
+  saveUserSettings(true);
+  renderOverviewHoursModePanel();
+  renderApp();
 }
 
 function renderOverviewRatesPanel() {
@@ -7446,7 +7995,7 @@ function renderOverviewRatesPanel() {
         <span class="rate-status-badge ${badgeClass}">${badgeLabel}</span>
       </div>
       <div class="rate-row-editor">
-        <input type="number" step="0.01" min="0" class="ov-rate-input" id="ovRateInput_${m.id}"
+        <input type="number" inputmode="decimal" step="0.01" min="0" class="ov-rate-input" id="ovRateInput_${m.id}"
           value="${m.overrideRate !== null ? m.overrideRate : ""}"
           placeholder="${t.mRatePlaceholder}"
           onkeydown="if(event.key==='Enter') saveOverviewMonthRate(${m.id})" />
@@ -7528,8 +8077,9 @@ function renderMonthView() {
   document.getElementById("mKpiShiftsSub").textContent = t.mKpiShiftsSub(m.avgHoursPerShift);
 
   // Table headers & legend
+  const isHoursMode = userSettings.timeInputMode === "hours";
   document.getElementById("mTableTitle").textContent = `${t.mTableTitle} — ${m.pl}`;
-  document.getElementById("mTableDesc").textContent = t.mTableDesc;
+  document.getElementById("mTableDesc").textContent = isHoursMode ? t.mTableDescHours : t.mTableDesc;
   const legHolidayEl = document.getElementById("legHoliday");
   if (legHolidayEl) {
     legHolidayEl.textContent = t.legHoliday;
@@ -7546,9 +8096,11 @@ function renderMonthView() {
   const daysTableRightEl = document.getElementById("daysTableRightEl");
   if (daysTableWrapper) daysTableWrapper.classList.toggle("split-two-cols", splitActive);
   daysTableEl.classList.toggle("density-compact", userSettings.tableDensity === "compact");
+  daysTableEl.classList.toggle("mode-hours", isHoursMode);
   if (daysTableRightEl) {
     daysTableRightEl.classList.toggle("hidden", !splitActive);
     daysTableRightEl.classList.toggle("density-compact", userSettings.tableDensity === "compact");
+    daysTableRightEl.classList.toggle("mode-hours", isHoursMode);
   }
 
   const btnSplitEl = document.getElementById("btnToggleSplitTable");
@@ -7584,9 +8136,15 @@ function renderMonthView() {
 
   // Side panel summary replica removed per user request
 
-  document.getElementById("sidePresetsTitle").textContent = t.sidePresetsTitle;
-  document.getElementById("btnEditPresetsLink").textContent = t.btnEditPresetsLink;
-  document.getElementById("sidePresetsDesc").textContent = t.sidePresetsDesc;
+  const btnEditPresetsLink = document.getElementById("btnEditPresetsLink");
+  if (btnEditPresetsLink) {
+    btnEditPresetsLink.textContent = t.btnEditPresetsLink;
+    btnEditPresetsLink.onclick = isHoursMode
+      ? () => selectView("overview", null, "hours_mode")
+      : () => openSettingsModal();
+  }
+  document.getElementById("sidePresetsTitle").textContent = isHoursMode ? t.sidePresetsTitleHours : t.sidePresetsTitle;
+  document.getElementById("sidePresetsDesc").textContent = isHoursMode ? t.sidePresetsDescHours : t.sidePresetsDesc;
   const sideExpTitle = document.getElementById("sideExportTitle");
   if (sideExpTitle) sideExpTitle.textContent = t.sideExportTitle;
   const sideExpDesc = document.getElementById("sideExportDesc");
@@ -7598,21 +8156,34 @@ function renderMonthView() {
   // Render Dynamic Side Presets Grid
   const presetsGrid = document.getElementById("sidePresetsGrid");
   presetsGrid.innerHTML = "";
-  userSettings.shiftPresets.forEach((p) => {
-    const dur = calcDurationHours(p.from, p.to);
-    const btn = document.createElement("button");
-    btn.className = "preset-chip";
-    btn.onclick = () => applyPresetToActiveRow(p.from, p.to);
-    btn.innerHTML = `${p.from} – ${p.to} <span>(${dur}h)</span>`;
-    presetsGrid.appendChild(btn);
-  });
+  const activeHoursPresets = isHoursMode ? getActiveHoursPresets() : [];
+  if (isHoursMode) {
+    activeHoursPresets.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.className = "preset-chip";
+      btn.onclick = () => applyHoursPresetToActiveRow(p.hours);
+      btn.innerHTML = `<span class="mono">${formatShortHoursChip(p.hours)}</span>`;
+      presetsGrid.appendChild(btn);
+    });
+  } else {
+    userSettings.shiftPresets.forEach((p) => {
+      const dur = calcDurationHours(p.from, p.to);
+      const btn = document.createElement("button");
+      btn.className = "preset-chip";
+      btn.onclick = () => applyPresetToActiveRow(p.from, p.to);
+      btn.innerHTML = `${p.from} – ${p.to} <span>(${dur}h)</span>`;
+      presetsGrid.appendChild(btn);
+    });
+  }
   const clearBtn = document.createElement("button");
   clearBtn.className = "preset-chip preset-clear";
-  clearBtn.onclick = () => applyPresetToActiveRow("", "");
+  clearBtn.onclick = isHoursMode ? () => applyHoursPresetToActiveRow(0) : () => applyPresetToActiveRow("", "");
   clearBtn.textContent = t.btnPresetClear;
   presetsGrid.appendChild(clearBtn);
 
-  const rowPresets = userSettings.shiftPresets.filter((p) => p.inRow);
+  const rowPresets = isHoursMode
+    ? activeHoursPresets.filter((p) => p.inRow)
+    : userSettings.shiftPresets.filter((p) => p.inRow);
 
   // Render Days Table (1-column or 2-column 1..15 | 16..end)
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -7636,7 +8207,7 @@ function renderMonthView() {
     const isToday = d.date === todayIso;
     const isPast = d.date < todayIso && !isToday;
     const hasHours = d.hoursDecimal > 0;
-    const isIncomplete = Boolean((d.timeFrom && !d.timeTo) || (!d.timeFrom && d.timeTo));
+    const isIncomplete = !isHoursMode && !(d.manualHours > 0) && Boolean((d.timeFrom && !d.timeTo) || (!d.timeFrom && d.timeTo));
     const dayLabel = `${t.weekdaysShort[d.weekday]} ${d.day}`;
 
     const holidayKey = `${String(m.id).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
@@ -7660,29 +8231,11 @@ function renderMonthView() {
     }
     if (isIncomplete) earnedCellClass += " incomplete-shift";
 
-    const rowBtnsHtml = rowPresets
-      .map((p) => `<button class="mini-btn" onclick="setRowShift(${d.day}, '${p.from}', '${p.to}')" title="${p.from} - ${p.to}">${formatShortPresetLabel(p.from, p.to)}</button>`)
-      .join("");
+    const rowBtnsHtml = isHoursMode
+      ? rowPresets.map((p) => `<button class="mini-btn" onclick="setRowManualHours(${d.day}, ${p.hours})" title="${formatShortHoursChip(p.hours)}">${formatShortHoursChip(p.hours)}</button>`).join("")
+      : rowPresets.map((p) => `<button class="mini-btn" onclick="setRowShift(${d.day}, '${p.from}', '${p.to}')" title="${p.from} - ${p.to}">${formatShortPresetLabel(p.from, p.to)}</button>`).join("");
 
-    tr.innerHTML = `
-      <td class="${dayCellClass}" ${holidayTitleAttr}>${dayLabel}</td>
-      <td class="cell-time">
-        <input type="text" class="time-input" id="inputFrom_${d.day}"
-          value="${d.timeFrom}" placeholder="—"
-          onfocus="setActiveDay(${d.day})"
-          onkeydown="handleTimeKeydown(event, ${d.day}, 'from')"
-          onblur="handleTimeBlur(${d.day})" />
-      </td>
-      <td class="cell-sep">-</td>
-      <td class="cell-time">
-        <input type="text" class="time-input" id="inputTo_${d.day}"
-          value="${d.timeTo}" placeholder="—"
-          onfocus="setActiveDay(${d.day})"
-          onkeydown="handleTimeKeydown(event, ${d.day}, 'to')"
-          onblur="handleTimeBlur(${d.day})" />
-      </td>
-      <td class="${hoursCellClass}" id="cellHours_${d.day}">${d.hoursFormatted}</td>
-      <td class="${earnedCellClass}" id="cellEarned_${d.day}">${fmtMoney(d.earnings)}</td>
+    const noteCellHtml = `
       <td class="cell-note ${userSettings.showDayNotes !== false ? "" : "hidden"}">
         <button type="button" class="note-icon-btn ${d.note ? "has-note" : ""}" id="btnNote_${d.day}"
           onclick="openNoteModal(${d.day})"
@@ -7696,13 +8249,60 @@ function renderMonthView() {
           ${d.note ? '<span class="note-badge-dot"></span>' : ""}
         </button>
       </td>
-      <td class="cell-actions ${userSettings.showRowQuickButtons ? "" : "hidden"}">
-        <div class="row-action-btns">
-          ${rowBtnsHtml}
-          <button class="mini-btn clear-btn" onclick="setRowShift(${d.day}, '', '')" title="✕">✕</button>
-        </div>
-      </td>
     `;
+
+    const actionsClearClick = isHoursMode ? `setRowManualHours(${d.day}, 0)` : `setRowShift(${d.day}, '', '')`;
+
+    if (isHoursMode) {
+      const displayHrsVal = hasHours ? formatHoursByPref(d.hoursDecimal, true) : "";
+      tr.innerHTML = `
+        <td class="${dayCellClass}" ${holidayTitleAttr}>${dayLabel}</td>
+        <td class="cell-hours-input ${hasHours ? "has-hours" : ""}" id="cellHours_${d.day}">
+          <input type="text" inputmode="decimal" class="time-input hours-direct-input" id="inputHours_${d.day}"
+            value="${displayHrsVal}" placeholder="—"
+            onfocus="setActiveDay(${d.day})"
+            onkeydown="handleHoursKeydown(event, ${d.day})"
+            onblur="handleHoursBlur(${d.day})" />
+        </td>
+        <td class="${earnedCellClass}" id="cellEarned_${d.day}">${fmtMoney(d.earnings)}</td>
+        ${noteCellHtml}
+        <td class="cell-actions ${userSettings.showRowQuickButtons ? "" : "hidden"}">
+          <div class="row-action-btns">
+            ${rowBtnsHtml}
+            <button class="mini-btn clear-btn" onclick="${actionsClearClick}" title="✕">✕</button>
+          </div>
+        </td>
+      `;
+    } else {
+      const displayHoursText = formatHoursByPref(d.hoursDecimal, false);
+      tr.innerHTML = `
+        <td class="${dayCellClass}" ${holidayTitleAttr}>${dayLabel}</td>
+        <td class="cell-time">
+          <input type="text" inputmode="decimal" class="time-input" id="inputFrom_${d.day}"
+            value="${d.timeFrom}" placeholder="—"
+            onfocus="setActiveDay(${d.day})"
+            onkeydown="handleTimeKeydown(event, ${d.day}, 'from')"
+            onblur="handleTimeBlur(${d.day})" />
+        </td>
+        <td class="cell-sep">-</td>
+        <td class="cell-time">
+          <input type="text" inputmode="decimal" class="time-input" id="inputTo_${d.day}"
+            value="${d.timeTo}" placeholder="—"
+            onfocus="setActiveDay(${d.day})"
+            onkeydown="handleTimeKeydown(event, ${d.day}, 'to')"
+            onblur="handleTimeBlur(${d.day})" />
+        </td>
+        <td class="${hoursCellClass}" id="cellHours_${d.day}">${displayHoursText}</td>
+        <td class="${earnedCellClass}" id="cellEarned_${d.day}">${fmtMoney(d.earnings)}</td>
+        ${noteCellHtml}
+        <td class="cell-actions ${userSettings.showRowQuickButtons ? "" : "hidden"}">
+          <div class="row-action-btns">
+            ${rowBtnsHtml}
+            <button class="mini-btn clear-btn" onclick="${actionsClearClick}" title="✕">✕</button>
+          </div>
+        </td>
+      `;
+    }
     if (splitActive && d.day > 15 && tbodyRight) {
       tbodyRight.appendChild(tr);
     } else {
@@ -7828,21 +8428,99 @@ async function applyPresetToActiveRow(tf, tt) {
   await setRowShift(activeDayNum, tf, tt);
 }
 
-async function saveDayToServer(monthId, dayNum, timeFrom, timeTo, isHistoryOp = false, noteParam = undefined) {
+async function handleHoursKeydown(e, dayNum) {
+  if (e.key === "ArrowDown" || e.key === "Enter") {
+    e.preventDefault();
+    const nextEl = document.getElementById(`inputHours_${dayNum + 1}`);
+    if (nextEl) {
+      nextEl.focus();
+      nextEl.select();
+    } else {
+      e.target.blur();
+    }
+    return;
+  }
+  if (e.key === "ArrowUp") {
+    e.preventDefault();
+    const prevEl = document.getElementById(`inputHours_${dayNum - 1}`);
+    if (prevEl) {
+      prevEl.focus();
+      prevEl.select();
+    }
+  }
+}
+
+async function handleHoursBlur(dayNum) {
+  const m = appState.months.find((x) => x.id === currentMonthId);
+  if (!m) return;
+  const d = m.days.find((x) => x.day === dayNum);
+  if (!d) return;
+
+  const inpEl = document.getElementById(`inputHours_${dayNum}`);
+  if (!inpEl) return;
+
+  const raw = String(inpEl.value || "").trim();
+  const prevEffectiveHrs = d.manualHours !== null && d.manualHours !== undefined && d.manualHours > 0
+    ? d.manualHours
+    : computeDayHours(d.timeFrom, d.timeTo);
+
+  if (!raw) {
+    if (prevEffectiveHrs === 0 && !d.timeFrom && !d.timeTo) return;
+    inpEl.value = "";
+    await saveDayToServer(currentMonthId, dayNum, "", "", false, undefined, null);
+    return;
+  }
+
+  const parsed = parseFlexibleHoursInput(raw);
+  if (parsed === null) {
+    showToast(I18N[currentLang].toastInvalidHours, true);
+    inpEl.value = prevEffectiveHrs > 0 ? formatHoursByPref(prevEffectiveHrs, true) : "";
+    return;
+  }
+
+  inpEl.value = formatHoursByPref(parsed, true);
+  if (Math.abs(parsed - prevEffectiveHrs) < 0.0005 && d.manualHours === parsed) return;
+
+  await saveDayToServer(currentMonthId, dayNum, "", "", false, undefined, parsed);
+}
+
+async function setRowManualHours(dayNum, hrsVal) {
+  setActiveDay(dayNum);
+  const cleanHrs = Number(hrsVal) > 0 ? Math.round(Number(hrsVal) * 10000) / 10000 : null;
+  const inpEl = document.getElementById(`inputHours_${dayNum}`);
+  if (inpEl) inpEl.value = cleanHrs ? formatHoursByPref(cleanHrs, true) : "";
+  await saveDayToServer(currentMonthId, dayNum, "", "", false, undefined, cleanHrs);
+}
+
+async function applyHoursPresetToActiveRow(hrsVal) {
+  if (!activeDayNum) {
+    showToast(I18N[currentLang].selectRowPrompt, true);
+    return;
+  }
+  await setRowManualHours(activeDayNum, hrsVal);
+}
+
+async function saveDayToServer(monthId, dayNum, timeFrom, timeTo, isHistoryOp = false, noteParam = undefined, manualHoursParam = null) {
   const mBefore = appState ? appState.months.find((x) => x.id === monthId) : null;
   const dBefore = mBefore ? mBefore.days.find((x) => x.day === dayNum) : null;
   const prevFrom = dBefore ? dBefore.timeFrom : "";
   const prevTo = dBefore ? dBefore.timeTo : "";
+  const prevManualHours = dBefore && dBefore.manualHours !== undefined ? dBefore.manualHours : null;
+  const cleanManualHours = manualHoursParam !== null && manualHoursParam !== undefined && Number(manualHoursParam) > 0
+    ? Math.round(Number(manualHoursParam) * 10000) / 10000
+    : null;
 
-  if (!isHistoryOp && (prevFrom !== timeFrom || prevTo !== timeTo)) {
+  if (!isHistoryOp && (prevFrom !== timeFrom || prevTo !== timeTo || prevManualHours !== cleanManualHours)) {
     undoStack.push({
       type: "day",
       monthId,
       day: dayNum,
       prevFrom,
       prevTo,
+      prevManualHours,
       newFrom: timeFrom,
       newTo: timeTo,
+      newManualHours: cleanManualHours,
     });
     if (undoStack.length > 50) undoStack.shift();
     redoStack = [];
@@ -7855,6 +8533,7 @@ async function saveDayToServer(monthId, dayNum, timeFrom, timeTo, isHistoryOp = 
   if (dBefore) {
     dBefore.timeFrom = timeFrom;
     dBefore.timeTo = timeTo;
+    dBefore.manualHours = cleanManualHours;
     syncNotesWithLocal(appState.months || []);
   recalculateStateClient(appState);
     saveLocalCache(appState);
@@ -7996,6 +8675,9 @@ function updateSetting(key, value) {
   if (!document.getElementById("settingsModalBackdrop").classList.contains("hidden")) {
     renderSettingsModal();
   }
+  if (["timeInputMode", "hoursDisplayFormat", "hoursPresetsSource"].includes(key)) {
+    renderOverviewHoursModePanel();
+  }
 }
 
 function renderSettingsModal(highlightIdx = null) {
@@ -8113,11 +8795,11 @@ function renderSettingsModal(highlightIdx = null) {
     row.innerHTML = `
       <button type="button" class="preset-star-btn ${p.inRow ? "starred" : ""}"
         onclick="togglePresetInRow(${idx})" title="${t.starTooltip}">★</button>
-      <input type="text" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="from" value="${p.from}"
+      <input type="text" inputmode="decimal" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="from" value="${p.from}"
         onblur="updatePresetTime(${idx}, 'from', this)"
         onkeydown="if(event.key==='Enter'){this.blur();}" />
       <span style="text-align:center; color:var(--text-muted); font-weight:700;">–</span>
-      <input type="text" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="to" value="${p.to}"
+      <input type="text" inputmode="decimal" class="preset-time-inp" data-preset-idx="${idx}" data-preset-field="to" value="${p.to}"
         onblur="updatePresetTime(${idx}, 'to', this)"
         onkeydown="if(event.key==='Enter'){this.blur();}" />
       <span class="preset-dur-badge" id="presetDurBadge_${idx}">${dur} h</span>
@@ -9699,6 +10381,7 @@ function makeEmptyWorkerYearState(yr, rate) {
         weekday: wd,
         timeFrom: "",
         timeTo: "",
+        manualHours: null,
         hoursDecimal: 0,
         hoursFormatted: "0:00",
         earnings: 0,
