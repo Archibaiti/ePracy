@@ -794,7 +794,7 @@ body {
 }
 
 .kpi-grid-month {
-  grid-template-columns: 1.08fr 0.98fr 1.36fr 0.76fr;
+  grid-template-columns: 1.35fr 1fr 0.9fr;
 }
 
 .kpi-card {
@@ -817,6 +817,47 @@ body {
   background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent-main) 100%);
   color: #ffffff;
   border: none;
+}
+
+.kpi-primary-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.kpi-primary-top-row .kpi-label {
+  margin-bottom: 0;
+}
+
+.kpi-rate-pill {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.kpi-rate-pill:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.kpi-card-clickable {
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card-clickable:hover {
+  border-color: var(--accent-bright);
+  transform: translateY(-1px);
 }
 
 .kpi-label {
@@ -1527,6 +1568,206 @@ html[data-theme="light"] .replica-earned strong {
   font-weight: 700;
   color: var(--rate-input-text);
   text-align: center;
+}
+
+/* Overview Sub-tabs & Dedicated Rates Tab */
+.overview-subtabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.overview-subtabs {
+  width: auto;
+}
+
+.overview-subtabs button {
+  flex: 0 0 auto;
+  padding: 7px 16px;
+}
+
+.overview-subtabs button.active {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  box-shadow: inset 0 0 0 1px var(--accent-bright);
+}
+
+.overview-tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.quick-rate-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  margin-bottom: 16px;
+}
+
+.quick-rate-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.quick-rate-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.quick-rate-submit {
+  height: 38px;
+  padding: 0 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rates-timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rate-timeline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.rate-timeline-row.is-changed {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: var(--rate-card-bg);
+}
+
+.rate-row-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.rate-row-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 22px;
+}
+
+.rate-row-month {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.rate-row-active {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  white-space: nowrap;
+}
+
+.rate-row-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Logged-in Auth Modal Actions */
+.auth-logged-in-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-menu-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.auth-panel-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* Years Management List inside Settings */
+.years-manager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.year-manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+}
+
+.year-manage-row.is-active-year {
+  border-color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+.year-manage-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.year-manage-num {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.year-manage-stats {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.year-del-btn {
+  color: #fca5a5;
+  flex-shrink: 0;
+}
+
+.year-del-btn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+}
+
+.btn-danger-confirm {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #fca5a5;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -2817,11 +3058,20 @@ html[data-motion="off"] *::after {
    ========================================================================== */
 
 /* 1. Medium-Narrow Laptop / Tablet Landscape (<= 1220px):
-   4 KPI cards wrap into a clean 2x2 grid */
+   4 KPI overview cards wrap into a clean 2x2 grid */
 @media (max-width: 1220px) {
-  .kpi-grid-overview,
+  .kpi-grid-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
   .kpi-grid-month {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-grid-month > .kpi-card:nth-child(1) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -3067,6 +3317,13 @@ html[data-motion="off"] *::after {
   border-radius: 9px;
   border: 1px solid var(--border-med);
   gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.year-switch::-webkit-scrollbar {
+  display: none;
 }
 
 .year-btn {
@@ -3516,14 +3773,72 @@ html[data-motion="off"] *::after {
   }
 
   .kpi-grid-overview > .kpi-card:nth-child(4),
-  .kpi-grid-month > .kpi-card:nth-child(4) {
+  .kpi-grid-month > .kpi-card:nth-child(3) {
+    grid-column: auto;
     order: 3;
   }
 
-  .kpi-grid-overview > .kpi-card:nth-child(3),
-  .kpi-grid-month > .kpi-card:nth-child(3) {
+  .kpi-grid-overview > .kpi-card:nth-child(3) {
     grid-column: 1 / -1;
     order: 4;
+  }
+
+  /* Overview Sub-Tabs & Rates Manager on Phone */
+  .overview-subtabs {
+    width: 100%;
+  }
+
+  .overview-subtabs button {
+    flex: 1 1 50%;
+    padding: 8px 6px;
+  }
+
+  .quick-rate-box {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .quick-rate-submit {
+    width: 100%;
+  }
+
+  .rate-timeline-row {
+    flex-wrap: wrap;
+    padding: 9px 10px;
+    gap: 8px;
+  }
+
+  .rate-row-info {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .rate-row-month {
+    margin-right: auto;
+    font-size: 13px;
+  }
+
+  .rate-row-editor {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .rate-row-editor .ov-rate-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    padding: 6px 8px;
+  }
+
+  .year-manage-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .year-manage-stats {
+    width: 100%;
   }
 
   .kpi-card {
@@ -3912,7 +4227,7 @@ html[data-motion="off"] *::after {
       <!-- Annual Overview Nav Button -->
       <div class="sidebar-section">
         <div class="sidebar-section-label" id="navOverviewLabel">ANALITYKA / PODSUMOWANIE</div>
-        <button class="nav-item nav-overview" id="btnOverview" onclick="selectView('overview')">
+        <button class="nav-item nav-overview" id="btnOverview" onclick="selectView('overview', null, 'summary')">
           <span class="nav-left">
             <span class="nav-icon">📊</span>
             <span class="nav-month-short" id="navOverviewShort">Rok</span>
@@ -4011,93 +4326,133 @@ html[data-motion="off"] *::after {
 
       <!-- VIEW 1: ANNUAL OVERVIEW (ВЫЖИМКА ЗА ГОД) -->
       <main id="viewOverview" class="view-container hidden">
-        <!-- 4 Top Annual KPI Cards -->
-        <section class="kpi-grid kpi-grid-overview">
-          <div class="kpi-card kpi-primary">
-            <div class="kpi-label" id="ovKpiEarnedLabel">ZAROBIONO ŁĄCZNIE W 2026</div>
-            <div class="kpi-value" id="ovKpiEarnedVal">0,00 zł</div>
-            <div class="kpi-sub" id="ovKpiEarnedSub">Średnio na aktywny miesiąc: 0,00 zł</div>
+        <!-- Overview Sub-tabs Switcher -->
+        <div class="overview-subtabs-bar">
+          <div class="segmented-control overview-subtabs" id="overviewSubTabs" role="tablist">
+            <button type="button" class="active" id="btnOvTabSummary" role="tab" onclick="setOverviewTab('summary')">📊 Podsumowanie</button>
+            <button type="button" id="btnOvTabRates" role="tab" onclick="setOverviewTab('rates')">💰 Stawki godzinowe</button>
           </div>
+        </div>
 
-          <div class="kpi-card">
-            <div class="kpi-label" id="ovKpiHoursLabel">SUMA PRZEPRACOWANYCH GODZIN</div>
-            <div class="kpi-value mono" id="ovKpiHoursVal">0:00</div>
-          </div>
+        <div id="overviewTabSummary" class="overview-tab-content">
+          <!-- 4 Top Annual KPI Cards -->
+          <section class="kpi-grid kpi-grid-overview">
+            <div class="kpi-card kpi-primary">
+              <div class="kpi-label" id="ovKpiEarnedLabel">ZAROBIONO ŁĄCZNIE W 2026</div>
+              <div class="kpi-value" id="ovKpiEarnedVal">0,00 zł</div>
+              <div class="kpi-sub" id="ovKpiEarnedSub">Średnio na aktywny miesiąc: 0,00 zł</div>
+            </div>
 
-          <div class="kpi-card">
-            <div class="kpi-label" id="ovKpiRateLabel">AKTUALNA STAWKA</div>
-            <div class="kpi-value mono" id="ovKpiRateVal">34,40 zł/h</div>
-            <div class="kpi-sub" id="ovKpiRateSub">Dziedziczenie stawek na kolejne miesiące</div>
-          </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="ovKpiHoursLabel">SUMA PRZEPRACOWANYCH GODZIN</div>
+              <div class="kpi-value mono" id="ovKpiHoursVal">0:00</div>
+            </div>
 
-          <div class="kpi-card">
-            <div class="kpi-label" id="ovKpiShiftsLabel">PRZEPRACOWANE DNI</div>
-            <div class="kpi-value mono" id="ovKpiShiftsVal">0</div>
-            <div class="kpi-sub" id="ovKpiShiftsSub">Aktywne miesiące: 0 z 12</div>
-          </div>
-        </section>
+            <div class="kpi-card kpi-card-clickable" onclick="setOverviewTab('rates')" role="button" tabindex="0">
+              <div class="kpi-label" id="ovKpiRateLabel">AKTUALNA STAWKA</div>
+              <div class="kpi-value mono" id="ovKpiRateVal">34,40 zł/h</div>
+              <div class="kpi-sub" id="ovKpiRateSub">Kliknij, aby zmienić stawkę →</div>
+            </div>
 
-        <!-- Visual Bar Chart & Rate Timeline -->
-        <section class="overview-panels">
-          <div class="panel chart-panel">
-            <div class="panel-header">
-              <div>
-                <h2 class="panel-title" id="ovChartTitle">Dynamika zarobków według miesięcy</h2>
-                <p class="panel-desc" id="ovChartDesc">Kliknij wybrany miesiąc na wykresie, aby przejść do edycji jego dni pracy</p>
-              </div>
-              <div class="chart-controls-group">
-                <div class="segmented-control chart-type-switch" id="chartTypeSwitch" role="group">
-                  <button type="button" class="chart-type-btn active" id="btnChartTypeBars" onclick="setChartType('bars')">
-                    <span>📊</span> <span id="lblChartBars">Słupki</span>
-                  </button>
-                  <button type="button" class="chart-type-btn" id="btnChartTypeTrend" onclick="setChartType('trend')">
-                    <span>📈</span> <span id="lblChartTrend">Linia trendu</span>
-                  </button>
+            <div class="kpi-card">
+              <div class="kpi-label" id="ovKpiShiftsLabel">PRZEPRACOWANE DNI</div>
+              <div class="kpi-value mono" id="ovKpiShiftsVal">0</div>
+              <div class="kpi-sub" id="ovKpiShiftsSub">Aktywne miesiące: 0 z 12</div>
+            </div>
+          </section>
+
+          <!-- Visual Bar Chart & Rate Timeline -->
+          <section class="overview-panels">
+            <div class="panel chart-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title" id="ovChartTitle">Dynamika zarobków według miesięcy</h2>
+                  <p class="panel-desc" id="ovChartDesc">Kliknij wybrany miesiąc na wykresie, aby przejść do edycji jego dni pracy</p>
+                </div>
+                <div class="chart-controls-group">
+                  <div class="segmented-control chart-type-switch" id="chartTypeSwitch" role="group">
+                    <button type="button" class="chart-type-btn active" id="btnChartTypeBars" onclick="setChartType('bars')">
+                      <span>📊</span> <span id="lblChartBars">Słupki</span>
+                    </button>
+                    <button type="button" class="chart-type-btn" id="btnChartTypeTrend" onclick="setChartType('trend')">
+                      <span>📈</span> <span id="lblChartTrend">Linia trendu</span>
+                    </button>
+                  </div>
                 </div>
               </div>
+              <div class="bar-chart-container" id="yearBarChart"></div>
+              <div class="trend-chart-container hidden" id="yearTrendChart"></div>
             </div>
-            <div class="bar-chart-container" id="yearBarChart"></div>
-            <div class="trend-chart-container hidden" id="yearTrendChart"></div>
-          </div>
-        </section>
+          </section>
 
-        <!-- Full 12-Month Summary Table with Inline Rate Editor -->
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <h2 class="panel-title" id="ovTableTitle">Zestawienie miesięczne i Zarządzanie stawkami (2026)</h2>
-              <p class="panel-desc" id="ovTableDesc">Zmień stawkę w dowolnym miesiącu — zostanie ona automatycznie zastosowana do tego i kolejnych miesięcy, bez zmian w poprzednich.</p>
+          <!-- Full 12-Month Summary Table -->
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="ovTableTitle">Zestawienie miesięczne</h2>
+                <p class="panel-desc" id="ovTableDesc">Kliknij wybrany miesiąc, aby otworzyć ewidencję dni pracy.</p>
+              </div>
             </div>
-          </div>
-          <div class="table-wrapper">
-            <table class="data-table overview-table">
-              <thead>
-                <tr>
-                  <th id="thOvNum">Nr</th>
-                  <th id="thOvMonth">Miesiąc</th>
-                  <th id="thOvRate">Obowiązująca stawka</th>
-                  <th id="thOvNewRate">Nowa stawka (od tego miesiąca)</th>
-                  <th id="thOvShifts">Zmiany</th>
-                  <th id="thOvHoursDec">Godziny (h)</th>
-                  <th id="thOvAvgShift">Śr. zmiana</th>
-                  <th id="thOvEarned">Zarobiono (zł)</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="overviewTableBody"></tbody>
-              <tfoot id="overviewTableFoot"></tfoot>
-            </table>
-          </div>
-        </section>
+            <div class="table-wrapper">
+              <table class="data-table overview-table">
+                <thead>
+                  <tr>
+                    <th id="thOvNum">Nr</th>
+                    <th id="thOvMonth">Miesiąc</th>
+                    <th id="thOvRate">Obowiązująca stawka</th>
+                    <th id="thOvShifts">Zmiany</th>
+                    <th id="thOvHoursDec">Godziny (h)</th>
+                    <th id="thOvAvgShift">Śr. zmiana</th>
+                    <th id="thOvEarned">Zarobiono (zł)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="overviewTableBody"></tbody>
+                <tfoot id="overviewTableFoot"></tfoot>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Dedicated Rates Management Tab -->
+        <div id="overviewTabRates" class="overview-tab-content hidden">
+          <section class="panel rates-manager-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="ovRatesTitle">Zarządzanie stawkami godzinowymi</h2>
+                <p class="panel-desc" id="ovRatesDesc">Zmień stawkę od wybranego miesiąca — automatycznie zastosuje się do tego i kolejnych miesięcy, nie zmieniając wcześniejszych.</p>
+              </div>
+            </div>
+
+            <!-- Quick Rate Change Bar -->
+            <div class="quick-rate-box">
+              <div class="quick-rate-field">
+                <label for="quickRateMonthSelect" id="lblQuickRateMonth">Obowiązuje od miesiąca</label>
+                <select id="quickRateMonthSelect" class="setting-select"></select>
+              </div>
+              <div class="quick-rate-field">
+                <label for="quickRateValueInput" id="lblQuickRateValue">Nowa stawka (zł/h)</label>
+                <input type="number" step="0.01" min="0" id="quickRateValueInput" class="setting-input mono" placeholder="np. 35.50" onkeydown="if(event.key==='Enter') applyQuickOverviewRate()" />
+              </div>
+              <button type="button" class="btn btn-amber quick-rate-submit" id="btnApplyQuickRate" onclick="applyQuickOverviewRate()">Zastosuj stawkę</button>
+            </div>
+
+            <!-- 12-Month Rate Timeline -->
+            <div class="rates-timeline-list" id="ratesTimelineList"></div>
+          </section>
+        </div>
       </main>
 
       <!-- VIEW 2: MONTHLY WORKSPACE (EWIDENCJA CZASU PRACY) -->
       <main id="viewMonth" class="view-container">
-        <!-- 4 Monthly KPI Cards -->
+        <!-- 3 Monthly KPI Cards -->
         <section class="kpi-grid kpi-grid-month">
           <div class="kpi-card kpi-primary">
             <div>
-              <div class="kpi-label" id="mKpiEarnedLabel">ZAROBIONO W TYM MIESIĄCU</div>
+              <div class="kpi-primary-top-row">
+                <div class="kpi-label" id="mKpiEarnedLabel">ZAROBIONO W TYM MIESIĄCU</div>
+                <button type="button" class="kpi-rate-pill mono" id="mKpiRatePill" onclick="openOverviewRatesTab(currentMonthId)" title="Zmień stawkę">34,40 zł/h ✎</button>
+              </div>
               <div class="kpi-value" id="mKpiEarnedVal">0,00 zł</div>
             </div>
             <div>
@@ -4118,24 +4473,6 @@ html[data-motion="off"] *::after {
               <div class="goal-progress-wrap hidden" id="mHoursGoalWrap">
                 <div class="goal-progress-bar goal-bar-dark"><div class="goal-progress-fill goal-fill-accent" id="mHoursGoalFill"></div></div>
                 <div class="goal-progress-text goal-text-muted" id="mHoursGoalText"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="kpi-card kpi-rate-card">
-            <div class="kpi-rate-top">
-              <div class="kpi-rate-title-group">
-                <div class="kpi-label" id="mKpiRateLabel">STAWKA W TYM MIESIĄCU</div>
-                <div class="kpi-value mono nowrap" id="mKpiRateVal">34,40 zł/h</div>
-              </div>
-              <span class="rate-status-badge" id="mRateStatusBadge">Dziedziczona</span>
-            </div>
-            <div class="rate-inline-editor">
-              <label for="monthRateInput" id="mRateInputLabel">Nowa stawka od tego miesiąca:</label>
-              <div class="rate-input-group">
-                <input type="number" step="0.01" min="0" id="monthRateInput" placeholder="Auto" onkeydown="if(event.key==='Enter') saveCurrentMonthRate()" />
-                <button class="btn btn-sm btn-amber" id="btnSaveMonthRate" onclick="saveCurrentMonthRate()">OK</button>
-                <button class="btn btn-sm btn-ghost" id="btnResetMonthRate" onclick="resetCurrentMonthRate()" title="↺">↺</button>
               </div>
             </div>
           </div>
@@ -4395,6 +4732,18 @@ html[data-motion="off"] *::after {
             </div>
           </div>
         </div>
+
+        <!-- Section 4: Years Management -->
+        <div class="settings-section">
+          <div class="settings-sec-header">
+            <div>
+              <h3 class="settings-section-title" id="setSecYears">📅 Zarządzanie latami</h3>
+              <p class="settings-sec-desc" id="setSecYearsDesc">Dodawaj kolejne lata lub usuwaj zbędne/puste lata ze swojego konta (musi pozostać co najmniej jeden rok).</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" onclick="addNextUserYearFromSettings()" id="btnAddYearSettings">+ Dodaj rok</button>
+          </div>
+          <div class="years-manager-list" id="yearsManagerList"></div>
+        </div>
       </div>
 
       <div class="modal-footer" style="flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
@@ -4623,6 +4972,12 @@ html[data-motion="off"] *::after {
         </div>
       </div>
 
+      <!-- LOGGED-IN ACCOUNT ACTIONS (shown instead of Login form when already signed in) -->
+      <div id="authLoggedInMenu" class="hidden auth-logged-in-menu">
+        <button type="button" class="btn btn-secondary auth-menu-btn" id="btnLoggedInCreateAccount" onclick="switchAuthTab('register')">✨ Utwórz nowe konto</button>
+        <button type="button" class="btn btn-secondary auth-menu-btn" id="btnLoggedInForgotPass" onclick="openForgotPassStep()">❓ Zapomniałem hasła</button>
+      </div>
+
       <!-- MODE TABS: LOGIN | REGISTER -->
       <div class="segmented-control" id="authModeTabs" style="margin-bottom: 14px;">
         <button type="button" class="active" id="btnTabLogin" onclick="switchAuthTab('login')">🔑 Zaloguj się</button>
@@ -4667,7 +5022,10 @@ html[data-motion="off"] *::after {
           <input type="number" step="0.10" min="1" id="regBaseRateInput" class="setting-input mono" value="34.40" onkeydown="if(event.key==='Enter') submitPrivateRegistration()" />
         </div>
         <div id="authErrorRegister" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
-        <button type="button" class="btn btn-accent" style="width: 100%; justify-content: center; padding: 10px 16px; font-weight: 700; margin-top: 2px;" onclick="submitPrivateRegistration()" id="btnRegSubmit">Utwórz zaszyfrowane konto →</button>
+        <div class="auth-panel-actions-row">
+          <button type="button" class="btn btn-secondary hidden" id="btnBackFromRegister" onclick="goBackFromAuthSubpanel()">← Wróć</button>
+          <button type="button" class="btn btn-accent" style="flex: 1; justify-content: center; padding: 10px 16px; font-weight: 700;" onclick="submitPrivateRegistration()" id="btnRegSubmit">Utwórz zaszyfrowane konto →</button>
+        </div>
       </div>
 
       <!-- PANEL 3: FORGOT PASSWORD REQUEST -->
@@ -4686,7 +5044,7 @@ html[data-motion="off"] *::after {
         <div id="authErrorForgot" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
         <div id="authSuccessForgot" class="hidden" style="padding: 10px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.38); font-size: 12.5px; line-height: 1.45; color: #6ee7b7; font-weight: 600;"></div>
         <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 2px;">
-          <button type="button" class="btn btn-secondary" onclick="switchAuthTab('login')" id="btnBackFromForgot">← Wróć</button>
+          <button type="button" class="btn btn-secondary" onclick="goBackFromAuthSubpanel()" id="btnBackFromForgot">← Wróć</button>
           <button type="button" class="btn btn-accent" onclick="submitForgotPassRequest()" id="btnSendForgotRequest">Wyślij prośbę o reset</button>
         </div>
       </div>
@@ -4706,7 +5064,7 @@ html[data-motion="off"] *::after {
         </div>
         <div id="authErrorResetPending" class="hidden" style="color: #f87171; font-size: 12.5px; font-weight: 600;"></div>
         <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 2px;">
-          <button type="button" class="btn btn-secondary" onclick="switchAuthTab('login')" id="btnBackFromResetPending">← Wróć</button>
+          <button type="button" class="btn btn-secondary" onclick="goBackFromAuthSubpanel()" id="btnBackFromResetPending">← Wróć</button>
           <button type="button" class="btn btn-accent" onclick="submitCompletePasswordReset()" id="btnSubmitCompleteReset">Zapisz nowe hasło i wejdź</button>
         </div>
       </div>
@@ -6014,13 +6372,23 @@ const I18N = {
     ovKpiShiftsLabel: "ОТРАБОТАНО СМЕН",
     ovKpiShiftsSub: (active) => `Активных месяцев: ${active} из 12`,
     ovKpiRateLabel: "ДЕЙСТВУЮЩАЯ СТАВКА (ДЕКАБРЬ)",
-    ovKpiRateSub: "Каскадное наследование по месяцам",
+    ovKpiRateSub: "Нажмите, чтобы изменить ставку →",
+    ovTabSummary: "📊 Сводка",
+    ovTabRates: "💰 Почасовые ставки",
     ovChartTitle: "Динамика заработка по месяцам (2026)",
     ovChartDesc: "Нажмите на столбец любого месяца, чтобы перейти к заполнению его смен",
     legendEarned: "Заработок (zł)",
     legendHours: "Часы (ч)",
-    ovTableTitle: "Выжимка по каждому месяцу и Управление ставками",
-    ovTableDesc: "Поменяйте ставку в любом месяце — она автоматически применится к этому и всем следующим месяцам, а предыдущие останутся без изменений.",
+    ovTableTitle: "Сводка по месяцам",
+    ovTableDesc: "Нажмите на месяц, чтобы открыть таблицу рабочих дней.",
+    ovRatesTitle: "Управление часовыми ставками",
+    ovRatesDesc: "Измените ставку с выбранного месяца — она автоматически применится к этому и всем следующим месяцам, не меняя предыдущие.",
+    lblQuickRateMonth: "Действует с месяца",
+    lblQuickRateValue: "Новая ставка (zł/h)",
+    quickRatePlaceholder: "напр. 35.50",
+    btnApplyQuickRate: "Применить ставку",
+    mRatePillTooltip: "Нажмите, чтобы изменить ставку во вкладке Почасовые ставки",
+    toastInvalidRate: "Введите корректную часовую ставку больше 0",
     thOvNum: "№",
     thOvMonth: "Месяц",
     thOvRate: "Действующая ставка",
@@ -6165,6 +6533,15 @@ const I18N = {
     btnTestNewWorker: "🧪 Тест нового работника",
     btnCloseSettingsDone: "Готово",
     starTooltip: "Показывать кнопку этого шаблона в каждой строке таблицы дней",
+    setSecYears: "📅 Управление годами",
+    setSecYearsDesc: "Добавляйте новые годы или удаляйте лишние/пустые годы из своего аккаунта (должен остаться минимум один год).",
+    btnAddYearSettings: "+ Добавить год",
+    yearActiveBadge: "Активный",
+    yearEmptyLabel: "Пустой год (0 смен)",
+    btnDeleteYear: "🗑️ Удалить",
+    btnConfirmDeleteYear: "⚠️ Подтвердить",
+    toastCannotDeleteLastYear: "Нельзя удалить единственный год в аккаунте.",
+    toastYearDeleted: (yr) => `Год ${yr} удалён`,
   },
   pl: {
     brandSub: "2026 • Ewidencja czasu pracy",
@@ -6192,13 +6569,23 @@ const I18N = {
     ovKpiShiftsLabel: "PRZEPRACOWANE DNI",
     ovKpiShiftsSub: (active) => `Aktywne miesiące: ${active} z 12`,
     ovKpiRateLabel: "AKTUALNA STAWKA (GRUDZIEŃ)",
-    ovKpiRateSub: "Dziedziczenie stawek na kolejne miesiące",
+    ovKpiRateSub: "Kliknij, aby zmienić stawkę →",
+    ovTabSummary: "📊 Podsumowanie",
+    ovTabRates: "💰 Stawki godzinowe",
     ovChartTitle: "Dynamika zarobków według miesięcy (2026)",
     ovChartDesc: "Kliknij wybrany miesiąc na wykresie, aby przejść do edycji jego dni pracy",
     legendEarned: "Zarobiono (zł)",
     legendHours: "Godziny (h)",
-    ovTableTitle: "Zestawienie miesięczne i Zarządzanie stawkami",
-    ovTableDesc: "Zmień stawkę w dowolnym miesiącu — zostanie ona automatycznie zastosowana do tego i kolejnych miesięcy, bez zmian w poprzednich.",
+    ovTableTitle: "Zestawienie miesięczne",
+    ovTableDesc: "Kliknij wybrany miesiąc, aby otworzyć ewidencję dni pracy.",
+    ovRatesTitle: "Zarządzanie stawkami godzinowymi",
+    ovRatesDesc: "Zmień stawkę od wybranego miesiąca — automatycznie zastosuje się do tego i kolejnych miesięcy, nie zmieniając wcześniejszych.",
+    lblQuickRateMonth: "Obowiązuje od miesiąca",
+    lblQuickRateValue: "Nowa stawka (zł/h)",
+    quickRatePlaceholder: "np. 35.50",
+    btnApplyQuickRate: "Zastosuj stawkę",
+    mRatePillTooltip: "Kliknij, aby zmienić stawkę w zakładce Stawki godzinowe",
+    toastInvalidRate: "Wpisz poprawną stawkę godzinową większą od 0",
     thOvNum: "Nr",
     thOvMonth: "Miesiąc",
     thOvRate: "Obowiązująca stawka",
@@ -6343,12 +6730,22 @@ const I18N = {
     btnTestNewWorker: "🧪 Test nowego pracownika",
     btnCloseSettingsDone: "Gotowe",
     starTooltip: "Pokaż ten szablon jako szybki przycisk w wierszu każdego dnia",
+    setSecYears: "📅 Zarządzanie latami",
+    setSecYearsDesc: "Dodawaj kolejne lata lub usuwaj zbędne/puste lata ze swojego konta (musi pozostać co najmniej jeden rok).",
+    btnAddYearSettings: "+ Dodaj rok",
+    yearActiveBadge: "Aktywny",
+    yearEmptyLabel: "Pusty rok (0 zmian)",
+    btnDeleteYear: "🗑️ Usuń",
+    btnConfirmDeleteYear: "⚠️ Potwierdź",
+    toastCannotDeleteLastYear: "Nie można usunąć jedynego roku na koncie.",
+    toastYearDeleted: (yr) => `Usunięto rok ${yr}`,
   }
 };
 
 let appState = null;
 let currentLang = localStorage.getItem("solaris_lang") || "pl";
 let currentView = "month";
+let currentOverviewTab = "summary";
 let currentMonthId = Number(localStorage.getItem("solaris_last_month")) || 10;
 let activeDayNum = 1;
 
@@ -6558,7 +6955,8 @@ function flashRowSaved(dayNum) {
 // Wave of highlights down the rate chain from the changed month onward.
 function waveRateChain(fromMonthId) {
   if (getMotion() !== "full") return;
-  flashEl(document.querySelector(".kpi-rate-card"), "rate-flash");
+  flashEl(document.getElementById("mKpiRatePill"), "rate-flash");
+  flashEl(document.getElementById(`rateRow_${fromMonthId}`), "rate-flash");
 }
 
 function replayViewEnter(el) {
@@ -6681,10 +7079,33 @@ function scrollActiveNavIntoStrip(smooth = true) {
   }
 }
 
-function selectView(view, monthId = null) {
+function setOverviewTab(tab) {
+  currentOverviewTab = tab === "rates" ? "rates" : "summary";
+  const isRates = currentOverviewTab === "rates";
+  document.getElementById("btnOvTabSummary")?.classList.toggle("active", !isRates);
+  document.getElementById("btnOvTabRates")?.classList.toggle("active", isRates);
+  document.getElementById("overviewTabSummary")?.classList.toggle("hidden", isRates);
+  document.getElementById("overviewTabRates")?.classList.toggle("hidden", !isRates);
+  if (isRates && appState) {
+    renderOverviewRatesPanel();
+  }
+}
+
+function openOverviewRatesTab(focusMonthId = null) {
+  selectView("overview", null, "rates");
+  if (focusMonthId) {
+    const sel = document.getElementById("quickRateMonthSelect");
+    if (sel) sel.value = String(focusMonthId);
+  }
+}
+
+function selectView(view, monthId = null, ovTab = null) {
   const prevView = currentView;
   currentView = view;
   if (view === "overview") {
+    if (ovTab === "summary" || ovTab === "rates") {
+      currentOverviewTab = ovTab;
+    }
     Object.keys(numberCache).filter((k) => k.startsWith("ov")).forEach((k) => delete numberCache[k]);
     playChartAnim = true;
     setTimeout(() => { playChartAnim = false; }, 1200);
@@ -6876,6 +7297,16 @@ function renderOverviewView() {
   document.getElementById("pageTitle").textContent = t.ovPageTitle;
   document.getElementById("pageSubtitle").textContent = t.ovPageSub;
 
+  const btnSummary = document.getElementById("btnOvTabSummary");
+  const btnRates = document.getElementById("btnOvTabRates");
+  if (btnSummary) btnSummary.textContent = t.ovTabSummary;
+  if (btnRates) btnRates.textContent = t.ovTabRates;
+  const isRatesTab = currentOverviewTab === "rates";
+  btnSummary?.classList.toggle("active", !isRatesTab);
+  btnRates?.classList.toggle("active", isRatesTab);
+  document.getElementById("overviewTabSummary")?.classList.toggle("hidden", isRatesTab);
+  document.getElementById("overviewTabRates")?.classList.toggle("hidden", !isRatesTab);
+
   document.getElementById("ovKpiEarnedLabel").textContent = t.ovKpiEarnedLabel;
   animateValue("ovKpiEarnedVal", s.totalEarnings, fmtMoneyAnim);
   document.getElementById("ovKpiEarnedSub").textContent = t.ovKpiEarnedSub(s.avgMonthlyEarnings);
@@ -6900,12 +7331,13 @@ function renderOverviewView() {
   const legHoursEl = document.getElementById("legendHours");
   if (legHoursEl) legHoursEl.textContent = t.legendHours;
 
-  document.getElementById("ovTableTitle").textContent = t.ovTableTitle;
+  document.getElementById("ovTableTitle").textContent = `${t.ovTableTitle} (${activeYear || 2026})`;
   document.getElementById("ovTableDesc").textContent = t.ovTableDesc;
   document.getElementById("thOvNum").textContent = t.thOvNum;
   document.getElementById("thOvMonth").textContent = t.thOvMonth;
   document.getElementById("thOvRate").textContent = t.thOvRate;
-  document.getElementById("thOvNewRate").textContent = t.thOvNewRate;
+  const thOvNewRate = document.getElementById("thOvNewRate");
+  if (thOvNewRate) thOvNewRate.textContent = t.thOvNewRate;
   document.getElementById("thOvShifts").textContent = t.thOvShifts;
   const thOvHoursHmEl = document.getElementById("thOvHoursHm"); if (thOvHoursHmEl) thOvHoursHmEl.textContent = t.thOvHoursHm;
   document.getElementById("thOvHoursDec").textContent = t.thOvHoursDec;
@@ -6915,7 +7347,7 @@ function renderOverviewView() {
   // Render Overview Charts (Bars or Trend with metric toggles)
   renderOverviewCharts();
 
-  // Render 12-Month Summary Table
+  // Render 12-Month Summary Table (clean read-only overview)
   const tbody = document.getElementById("overviewTableBody");
   tbody.innerHTML = "";
   appState.months.forEach((m) => {
@@ -6935,16 +7367,6 @@ function renderOverviewView() {
         <span class="mono" style="font-weight:700; color:var(--accent-bright);">${fmtNum(m.activeRate)} zł/h</span>
         <span class="rate-status-badge ${badgeClass}" style="margin-left:6px;">${badgeLabel}</span>
       </td>
-      <td style="text-align:center; white-space:nowrap;">
-        <div style="display:inline-flex; align-items:center; gap:5px;">
-          <input type="number" step="0.01" min="0" class="ov-rate-input" id="ovRateInput_${m.id}"
-            value="${m.overrideRate !== null ? m.overrideRate : ""}"
-            placeholder="${t.mRatePlaceholder}"
-            onkeydown="if(event.key==='Enter') saveOverviewMonthRate(${m.id})" />
-          <button class="btn btn-sm btn-amber" onclick="saveOverviewMonthRate(${m.id})">OK</button>
-          ${m.id > 1 && m.overrideRate !== null ? `<button class="btn btn-sm btn-ghost" onclick="clearOverviewMonthRate(${m.id})" title="↺">↺</button>` : ""}
-        </div>
-      </td>
       <td class="mono" style="text-align:center;">${m.shiftsCount}</td>
       <td class="mono" style="text-align:center; font-weight:600;">${fmtNum(m.totalHoursDecimal)} h</td>
       <td class="mono" style="text-align:center; color:var(--text-muted);">${m.shiftsCount > 0 ? fmtNum(m.avgHoursPerShift) + " h" : "—"}</td>
@@ -6962,9 +7384,8 @@ function renderOverviewView() {
   const avgRate = appState.months.reduce((acc, m) => acc + m.activeRate, 0) / 12;
   tfoot.innerHTML = `
     <tr>
-      <td colspan="2">${t.ovTotalRow}</td>
+      <td colspan="2">${(t.ovTotalRow || "").replace("2026", String(activeYear || 2026))}</td>
       <td class="mono" style="text-align:center;">~${fmtNum(avgRate)} zł/h</td>
-      <td></td>
       <td class="mono" style="text-align:center;">${s.totalShifts}</td>
       <td class="mono" style="text-align:center; font-weight:700;">${fmtNum(s.totalHoursDecimal)} h</td>
       <td></td>
@@ -6972,6 +7393,86 @@ function renderOverviewView() {
       <td></td>
     </tr>
   `;
+
+  renderOverviewRatesPanel();
+}
+
+function renderOverviewRatesPanel() {
+  if (!appState || !appState.months) return;
+  const t = I18N[currentLang];
+  const yrStr = String(activeYear || 2026);
+
+  const titleEl = document.getElementById("ovRatesTitle");
+  if (titleEl) titleEl.textContent = `${t.ovRatesTitle} (${yrStr})`;
+  const descEl = document.getElementById("ovRatesDesc");
+  if (descEl) descEl.textContent = t.ovRatesDesc;
+  const lblM = document.getElementById("lblQuickRateMonth");
+  if (lblM) lblM.textContent = t.lblQuickRateMonth;
+  const lblV = document.getElementById("lblQuickRateValue");
+  if (lblV) lblV.textContent = t.lblQuickRateValue;
+  const valInp = document.getElementById("quickRateValueInput");
+  if (valInp) valInp.placeholder = t.quickRatePlaceholder;
+  const applyBtn = document.getElementById("btnApplyQuickRate");
+  if (applyBtn) applyBtn.textContent = t.btnApplyQuickRate;
+
+  const sel = document.getElementById("quickRateMonthSelect");
+  if (sel) {
+    const prevSel = Number(sel.value) || currentMonthId || (new Date().getMonth() + 1);
+    sel.innerHTML = "";
+    appState.months.forEach((m) => {
+      const opt = document.createElement("option");
+      opt.value = String(m.id);
+      opt.textContent = `${String(m.id).padStart(2, "0")} — ${getMonthHeaderName(m)} (${fmtNum(m.activeRate)} zł/h)`;
+      sel.appendChild(opt);
+    });
+    sel.value = String(prevSel >= 1 && prevSel <= 12 ? prevSel : 1);
+  }
+
+  const listEl = document.getElementById("ratesTimelineList");
+  if (!listEl) return;
+  listEl.innerHTML = "";
+  appState.months.forEach((m) => {
+    const isChanged = m.id === 1 ? false : m.overrideRate !== null;
+    const badgeLabel = m.id === 1 ? t.rateBaseTag : isChanged ? t.rateChangedTag : t.rateInheritedTag;
+    const badgeClass = isChanged ? "changed" : "inherited";
+    const row = document.createElement("div");
+    row.className = `rate-timeline-row${isChanged ? " is-changed" : ""}`;
+    row.id = `rateRow_${m.id}`;
+    row.innerHTML = `
+      <div class="rate-row-info">
+        <span class="rate-row-num mono">${String(m.id).padStart(2, "0")}</span>
+        <span class="rate-row-month">${getMonthHeaderName(m)}</span>
+        <span class="rate-row-active mono">${fmtNum(m.activeRate)} zł/h</span>
+        <span class="rate-status-badge ${badgeClass}">${badgeLabel}</span>
+      </div>
+      <div class="rate-row-editor">
+        <input type="number" step="0.01" min="0" class="ov-rate-input" id="ovRateInput_${m.id}"
+          value="${m.overrideRate !== null ? m.overrideRate : ""}"
+          placeholder="${t.mRatePlaceholder}"
+          onkeydown="if(event.key==='Enter') saveOverviewMonthRate(${m.id})" />
+        <button type="button" class="btn btn-sm btn-amber" onclick="saveOverviewMonthRate(${m.id})">OK</button>
+        ${m.id > 1 && m.overrideRate !== null ? `<button type="button" class="btn btn-sm btn-ghost" onclick="clearOverviewMonthRate(${m.id})" title="↺">↺</button>` : ""}
+      </div>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+async function applyQuickOverviewRate() {
+  const t = I18N[currentLang];
+  const sel = document.getElementById("quickRateMonthSelect");
+  const inp = document.getElementById("quickRateValueInput");
+  if (!sel || !inp) return;
+  const monthId = Number(sel.value) || 1;
+  const raw = String(inp.value || "").trim();
+  const parsed = parseFloat(raw.replace(",", "."));
+  if (!raw || isNaN(parsed) || parsed <= 0) {
+    showToast(t.toastInvalidRate, true);
+    inp.focus();
+    return;
+  }
+  await updateMonthRate(monthId, raw, false);
+  inp.value = "";
 }
 
 function renderMonthView() {
@@ -7016,19 +7517,11 @@ function renderMonthView() {
     hoursGoalWrap.classList.add("hidden");
   }
 
-  document.getElementById("mKpiRateLabel").textContent = t.mKpiRateLabel;
-  animateValue("mKpiRateVal", m.activeRate, fmtRateAnim);
-  document.getElementById("mRateInputLabel").textContent = t.mRateInputLabel;
-
-  const rateBadge = document.getElementById("mRateStatusBadge");
-  const isChanged = m.id === 1 ? false : m.overrideRate !== null;
-  rateBadge.textContent = m.id === 1 ? t.rateBaseTag : isChanged ? t.rateChangedTag : t.rateInheritedTag;
-  rateBadge.className = `rate-status-badge ${isChanged ? "changed" : "inherited"}`;
-
-  const rateInput = document.getElementById("monthRateInput");
-  rateInput.placeholder = t.mRatePlaceholder;
-  rateInput.value = m.overrideRate !== null ? m.overrideRate : "";
-  document.getElementById("btnResetMonthRate").style.display = m.id > 1 && m.overrideRate !== null ? "inline-flex" : "none";
+  const ratePill = document.getElementById("mKpiRatePill");
+  if (ratePill) {
+    ratePill.textContent = `${fmtNum(m.activeRate)} zł/h ✎`;
+    ratePill.title = t.mRatePillTooltip;
+  }
 
   document.getElementById("mKpiShiftsLabel").textContent = t.mKpiShiftsLabel;
   animateValue("mKpiShiftsVal", m.shiftsCount, fmtIntAnim);
@@ -7389,8 +7882,9 @@ async function saveDayToServer(monthId, dayNum, timeFrom, timeTo, isHistoryOp = 
 }
 
 async function saveCurrentMonthRate() {
-  const val = document.getElementById("monthRateInput").value;
-  await updateMonthRate(currentMonthId, val, false);
+  const el = document.getElementById("monthRateInput");
+  if (!el) return;
+  await updateMonthRate(currentMonthId, el.value, false);
 }
 
 async function resetCurrentMonthRate() {
@@ -7574,6 +8068,12 @@ function renderSettingsModal(highlightIdx = null) {
   document.getElementById("setSecGoalsDesc").textContent = t.setSecGoalsDesc;
   document.getElementById("lblGoalHours").textContent = t.lblGoalHours;
   document.getElementById("lblGoalEarnings").textContent = t.lblGoalEarnings;
+  const setSecYearsEl = document.getElementById("setSecYears");
+  if (setSecYearsEl) setSecYearsEl.textContent = t.setSecYears;
+  const setSecYearsDescEl = document.getElementById("setSecYearsDesc");
+  if (setSecYearsDescEl) setSecYearsDescEl.textContent = t.setSecYearsDesc;
+  const btnAddYearEl = document.getElementById("btnAddYearSettings");
+  if (btnAddYearEl) btnAddYearEl.textContent = t.btnAddYearSettings;
   document.getElementById("btnResetSettings").textContent = t.btnResetSettings;
   const btnTestNewEl = document.getElementById("btnTestNewWorker");
   if (btnTestNewEl && t.btnTestNewWorker) btnTestNewEl.textContent = t.btnTestNewWorker;
@@ -7629,6 +8129,10 @@ function renderSettingsModal(highlightIdx = null) {
     `;
     listEl.appendChild(row);
   });
+
+  if (typeof renderSettingsYearsList === "function") {
+    renderSettingsYearsList();
+  }
 }
 
 function commitPendingPresetInputs() {
@@ -8878,18 +9382,24 @@ window.addEventListener("resize", () => {
    MULTI-YEAR SUPPORT & DYNAMIC YEAR SWITCH (SELF-SERVE PRIVATE VAULT)
    ========================================================================== */
 let activeYear = 2026;
+let __confirmDeleteYear = null;
+let __confirmDeleteYearTimer = null;
 
 function renderDynamicYearSwitch() {
   const wrap = document.getElementById("headerYearSwitch");
   if (!wrap) return;
 
-  const yearSet = new Set(["2026"]);
+  const yearSet = new Set();
   if (currentVault && currentVault.years) {
     Object.keys(currentVault.years).forEach((y) => {
       if (Number(y) >= 2020) yearSet.add(String(y));
     });
   }
-  yearSet.add(String(activeYear || 2026));
+  if (yearSet.size === 0) {
+    yearSet.add(String(activeYear || 2026));
+  } else if (currentVault && currentVault.years && currentVault.years[String(activeYear)]) {
+    yearSet.add(String(activeYear));
+  }
 
   const sortedYears = Array.from(yearSet).map(Number).filter((n) => !isNaN(n) && n >= 2020).sort((a, b) => a - b);
   wrap.innerHTML = "";
@@ -8923,11 +9433,121 @@ function updateYearLabelsInDom() {
   });
 }
 
+function renderSettingsYearsList() {
+  const listEl = document.getElementById("yearsManagerList");
+  if (!listEl) return;
+  const t = I18N[currentLang];
+
+  const yearsMap = (currentVault && currentVault.years) ? currentVault.years : {};
+  let sortedYears = Object.keys(yearsMap).map(Number).filter((n) => !isNaN(n) && n >= 2020).sort((a, b) => a - b);
+  if (sortedYears.length === 0) {
+    sortedYears = [Number(activeYear || 2026)];
+  }
+
+  listEl.innerHTML = "";
+  sortedYears.forEach((yr) => {
+    const isActive = yr === Number(activeYear);
+    const yObj = isActive && appState ? appState : yearsMap[String(yr)];
+    let shifts = 0;
+    let hoursDec = 0;
+    let earned = 0;
+    if (yObj && yObj.summary && typeof yObj.summary.totalShifts === "number") {
+      shifts = yObj.summary.totalShifts || 0;
+      hoursDec = yObj.summary.totalHoursDecimal || 0;
+      earned = yObj.summary.totalEarnings || 0;
+    } else if (yObj && Array.isArray(yObj.months)) {
+      yObj.months.forEach((m) => {
+        shifts += m.shiftsCount || 0;
+        hoursDec += m.totalHoursDecimal || 0;
+        earned += m.totalEarnings || 0;
+      });
+    }
+
+    const statsText = shifts > 0
+      ? (currentLang === "ru"
+        ? `${shifts} смен · ${fmtNum(hoursDec)} ч · ${fmtMoney(earned)}`
+        : `${shifts} zmian · ${fmtNum(hoursDec)} h · ${fmtMoney(earned)}`)
+      : t.yearEmptyLabel;
+
+    const isConfirming = __confirmDeleteYear === yr;
+    const canDelete = sortedYears.length > 1;
+    const row = document.createElement("div");
+    row.className = `year-manage-row${isActive ? " is-active-year" : ""}`;
+    row.id = `yearManageRow_${yr}`;
+    row.innerHTML = `
+      <div class="year-manage-info">
+        <span class="year-manage-num mono">${yr}</span>
+        ${isActive ? `<span class="rate-status-badge inherited">${t.yearActiveBadge}</span>` : ""}
+        <span class="year-manage-stats">${statsText}</span>
+      </div>
+      ${canDelete ? `<button type="button" class="btn btn-sm ${isConfirming ? "btn-danger-confirm" : "btn-ghost year-del-btn"}" id="btnDelYear_${yr}" onclick="${isConfirming ? `deleteUserYear(${yr})` : `requestDeleteUserYear(${yr})`}">${isConfirming ? t.btnConfirmDeleteYear : t.btnDeleteYear}</button>` : ""}
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+function requestDeleteUserYear(yr) {
+  __confirmDeleteYear = Number(yr);
+  if (__confirmDeleteYearTimer) clearTimeout(__confirmDeleteYearTimer);
+  __confirmDeleteYearTimer = setTimeout(() => {
+    __confirmDeleteYear = null;
+    renderSettingsYearsList();
+  }, 5000);
+  renderSettingsYearsList();
+}
+
+async function deleteUserYear(yr) {
+  const t = I18N[currentLang];
+  if (!currentVault || !currentVault.years) return;
+  const targetStr = String(yr);
+  const existingKeys = Object.keys(currentVault.years).filter((k) => Number(k) >= 2020);
+  if (existingKeys.length <= 1) {
+    showToast(t.toastCannotDeleteLastYear, true);
+    return;
+  }
+
+  __confirmDeleteYear = null;
+  if (__confirmDeleteYearTimer) {
+    clearTimeout(__confirmDeleteYearTimer);
+    __confirmDeleteYearTimer = null;
+  }
+
+  delete currentVault.years[targetStr];
+  const remainingYears = Object.keys(currentVault.years).map(Number).filter((n) => !isNaN(n) && n >= 2020).sort((a, b) => a - b);
+  if (Number(activeYear) === Number(yr)) {
+    activeYear = remainingYears[remainingYears.length - 1];
+    currentVault.activeYear = activeYear;
+    appState = recalculateStateClient(currentVault.years[String(activeYear)]);
+    syncNotesWithLocal(appState.months || []);
+    saveLocalCache(appState);
+  }
+
+  renderDynamicYearSwitch();
+  renderApp();
+  updateYearLabelsInDom();
+  renderSettingsYearsList();
+
+  setSyncStatus("syncing");
+  try {
+    await persistCurrentVaultToCloud();
+    setSyncStatus("synced");
+    showToast(t.toastYearDeleted(yr));
+  } catch (err) {
+    setSyncStatus("error");
+    showToast(err.message, true);
+  }
+}
+
+async function addNextUserYearFromSettings() {
+  await addNextUserYear();
+  renderSettingsYearsList();
+}
+
 async function addNextUserYear() {
   if (!currentVault) return;
   if (!currentVault.years) currentVault.years = {};
-  const yrs = Object.keys(currentVault.years).map(Number).filter((n) => !isNaN(n) && n >= 2026);
-  const maxY = yrs.length ? Math.max(...yrs) : 2026;
+  const yrs = Object.keys(currentVault.years).map(Number).filter((n) => !isNaN(n) && n >= 2020);
+  const maxY = yrs.length ? Math.max(...yrs) : 2025;
   const nextY = maxY + 1;
 
   const prevState = currentVault.years[String(maxY)];
@@ -8938,6 +9558,9 @@ async function addNextUserYear() {
 
   currentVault.years[String(nextY)] = makeEmptyWorkerYearState(nextY, lastRate);
   switchActiveYear(nextY);
+  if (!document.getElementById("settingsModalBackdrop")?.classList.contains("hidden")) {
+    renderSettingsYearsList();
+  }
   setSyncStatus("syncing");
   try {
     await persistCurrentVaultToCloud();
@@ -9103,6 +9726,11 @@ function makeEmptyWorkerYearState(yr, rate) {
   });
 }
 
+function isWorkerLoggedIn() {
+  const sess = typeof VaultEngine !== "undefined" ? VaultEngine.getSessionInfo() : null;
+  return Boolean(sess && sess.login);
+}
+
 function updateAuthModalTranslations() {
   const isPl = currentLang === "pl";
   const setTxt = (id, pl, ru) => {
@@ -9113,6 +9741,9 @@ function updateAuthModalTranslations() {
   setTxt("authModalSub", "Szyfrowany sejf E2EE (AES-256)", "Зашифрованный сейф E2EE (AES-256)");
   setTxt("btnTabLogin", "🔑 Zaloguj się", "🔑 Войти");
   setTxt("btnTabRegister", "✨ Utwórz konto", "✨ Регистрация");
+  setTxt("btnLoggedInCreateAccount", "✨ Utwórz nowe konto", "✨ Создать новый аккаунт");
+  setTxt("btnLoggedInForgotPass", "❓ Zapomniałem hasła", "❓ Забыл пароль");
+  setTxt("btnBackFromRegister", "← Wróć", "← Назад");
   setTxt("lblAuthLogin", "Login", "Логин");
   setTxt("lblAuthPass", "Hasło", "Пароль");
   setTxt("btnAuthSubmitLogin", "Zaloguj się →", "Войти →");
@@ -9146,8 +9777,17 @@ function logoutCurrentWorker() {
   window.location.reload();
 }
 
+function goBackFromAuthSubpanel() {
+  switchAuthTab(isWorkerLoggedIn() ? "account" : "login");
+}
+
 function switchAuthTab(mode) {
+  const loggedIn = isWorkerLoggedIn();
+  if (loggedIn && mode === "login") {
+    mode = "account";
+  }
   const panels = {
+    account: "authLoggedInMenu",
     login: "authPanelLogin",
     register: "authPanelRegister",
     forgot: "authPanelForgot",
@@ -9158,10 +9798,11 @@ function switchAuthTab(mode) {
 
   const tabsWrap = document.getElementById("authModeTabs");
   if (tabsWrap) {
-    tabsWrap.classList.toggle("hidden", mode === "forgot" || mode === "reset_pending");
+    tabsWrap.classList.toggle("hidden", loggedIn || mode === "forgot" || mode === "reset_pending" || mode === "account");
   }
   document.getElementById("btnTabLogin")?.classList.toggle("active", mode === "login");
   document.getElementById("btnTabRegister")?.classList.toggle("active", mode === "register");
+  document.getElementById("btnBackFromRegister")?.classList.toggle("hidden", !loggedIn);
 
   ["authErrorLogin", "authErrorRegister", "authErrorForgot", "authSuccessForgot", "authErrorResetPending"].forEach((id) => {
     document.getElementById(id)?.classList.add("hidden");
@@ -9170,8 +9811,8 @@ function switchAuthTab(mode) {
 
 function openWorkerAuthModal() {
   updateAuthModalTranslations();
-  switchAuthTab("login");
   const sess = typeof VaultEngine !== "undefined" ? VaultEngine.getSessionInfo() : null;
+  const loggedIn = Boolean(sess && sess.login);
   const activeLogin = (sess && sess.login) || localStorage.getItem(ACTIVE_USER_LOGIN_KEY) || "";
   const loginInp = document.getElementById("authLoginInput");
   if (loginInp) loginInp.value = activeLogin;
@@ -9180,7 +9821,7 @@ function openWorkerAuthModal() {
   const sessionTxt = document.getElementById("authCurrentSessionText");
   document.getElementById("authChangeOwnPassBox")?.classList.add("hidden");
   if (sessionBox && sessionTxt) {
-    if (sess && sess.login) {
+    if (loggedIn) {
       const isPl = currentLang === "pl";
       sessionTxt.textContent = isPl
         ? `👤 Aktywne konto: ${sess.login}`
@@ -9191,12 +9832,16 @@ function openWorkerAuthModal() {
     }
   }
 
+  switchAuthTab(loggedIn ? "account" : "login");
+
   const backdrop = document.getElementById("workerAuthModalBackdrop");
   if (backdrop) backdrop.classList.remove("hidden");
-  setTimeout(() => {
-    if (loginInp && !loginInp.value) loginInp.focus();
-    else document.getElementById("authPassInput")?.focus();
-  }, 60);
+  if (!loggedIn) {
+    setTimeout(() => {
+      if (loginInp && !loginInp.value) loginInp.focus();
+      else document.getElementById("authPassInput")?.focus();
+    }, 60);
+  }
 }
 
 function closeWorkerAuthModal() {
@@ -9392,7 +10037,8 @@ async function submitPrivateRegistration() {
 }
 
 function openForgotPassStep() {
-  const loginPrefill = VaultEngine.normalizeLogin(document.getElementById("authLoginInput")?.value || "");
+  const sess = typeof VaultEngine !== "undefined" ? VaultEngine.getSessionInfo() : null;
+  const loginPrefill = VaultEngine.normalizeLogin((sess && sess.login) || document.getElementById("authLoginInput")?.value || "");
   document.getElementById("forgotLoginInput").value = loginPrefill;
   document.getElementById("forgotNoteInput").value = "";
   switchAuthTab("forgot");
@@ -9485,8 +10131,10 @@ function hydrateFromVault(login, vaultObj) {
   if (!currentVault.years || typeof currentVault.years !== "object") {
     currentVault.years = {};
   }
-  if (!currentVault.years["2026"]) {
+  const availableYearKeys = Object.keys(currentVault.years).filter((k) => Number(k) >= 2020).sort((a, b) => Number(a) - Number(b));
+  if (availableYearKeys.length === 0) {
     currentVault.years["2026"] = makeEmptyWorkerYearState(2026, 34.40);
+    availableYearKeys.push("2026");
   }
 
   if (currentVault.settings && typeof currentVault.settings === "object") {
@@ -9506,7 +10154,7 @@ function hydrateFromVault(login, vaultObj) {
   }
 
   const yrChoice = Number(activeYear || currentVault.activeYear || 2026);
-  activeYear = currentVault.years[String(yrChoice)] ? yrChoice : 2026;
+  activeYear = currentVault.years[String(yrChoice)] ? yrChoice : Number(availableYearKeys[availableYearKeys.length - 1]);
   appState = recalculateStateClient(currentVault.years[String(activeYear)]);
   syncNotesWithLocal(appState.months || []);
   saveLocalCache(appState);
